@@ -203,9 +203,12 @@
       align-items: start;
     }
 
+    /* 顔が伝わるよう、胸から上を切り抜いた写真を使う（2026-12-03） */
     .profile-intro img {
       width: 100%;
       height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
       border: 1px solid var(--line);
     }
 
@@ -425,7 +428,7 @@
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
-        object-position: 50% 22%;
+        object-position: 50% 30%;
       }
       .facts, .timeline li { grid-template-columns: 1fr; }
       .facts dt { padding-bottom: 0; border-bottom: none; }
@@ -456,7 +459,7 @@
 
     <article>
       <div class="profile-intro">
-        <img src="../assets/images/profile/mari-miyazaki-portrait.jpg" alt="宮崎真理" width="480" height="600">
+        <img src="../assets/images/profile/mari-miyazaki-portrait-closeup.webp" alt="宮崎真理" fetchpriority="high">
         <p>宮崎真理（みやざき まり）は、生成AIを家事・子育て・家庭学習に取り入れる実践を発信している『AI×家事』（扶桑社）著者です。元技術職で、東京で男子3兄弟を育てる専業主婦だった2023年から家庭での生成AI活用を続け、その1000日以上の実践をもとに執筆・メディア出演・登壇を行っています。</p>
       </div>
 
