@@ -3909,3 +3909,143 @@ body.lightbox-open {
     white-space: nowrap;
   }
 }
+
+/* ============================================================
+   セクションごとに背景を変えてメリハリをつける（2026-12-03）
+   ベージュ一色だと単調なので、プロフィール＝白、著書＝黒（既存）、
+   お仕事＝淡い黄、お問い合わせ＝黒。実績ページ（.media-page）は対象外。
+   ============================================================ */
+.profile {
+  background: var(--white);
+  border-bottom: 0;
+}
+
+.works {
+  background: var(--accent-soft);
+  border-bottom: 0;
+}
+
+.works .section-label { color: var(--ink-soft); }
+
+.contact {
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.contact .section-label { color: var(--night-gray); }
+.contact .section-label::before { background: var(--night-text); }
+.contact .section-title { color: var(--white); }
+.contact-desc { color: var(--night-text); }
+
+.contact-form-group label,
+.contact-form-group label span {
+  color: var(--night-text);
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+  background: var(--night-card);
+  border-color: #3a3a36;
+  color: var(--white);
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+  color: var(--night-gray);
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 196, 15, 0.25);
+}
+
+.contact-form-btn {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.contact-form-btn:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.contact-form-note { color: var(--night-gray); }
+
+.contact-success {
+  background: var(--night-card);
+  border-color: var(--night-line);
+}
+
+.contact-success-title { color: var(--white); }
+.contact-success-desc { color: var(--night-text); }
+
+.contact-trust { border-top-color: var(--night-line); }
+.contact-trust-label { color: var(--night-gray); }
+.contact-trust-names { color: var(--night-text); }
+
+/* お問い合わせと続くフッターの境目 */
+footer {
+  border-top: 1px solid var(--night-line);
+}
+
+/* ============================================================
+   本文の文字を大きく、字間を詰めて読みやすく（2026-12-03）
+   13〜15pxで字間が広く、上品だが読みにくかったため。
+   ============================================================ */
+body {
+  font-size: 16px;
+}
+
+.hero-intro {
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+}
+
+.news-title,
+.profile-text p,
+.pickup-title,
+.contact-desc,
+.works-lead {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.contact-desc { line-height: 2; }
+
+.award-highlight-desc,
+.articles-excerpt,
+.work-desc,
+.works-step-desc,
+.tv-episode,
+.magazine-theme,
+.news-featured-description,
+.contact-success-desc {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.articles-title,
+.tv-program,
+.media-archive-title {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.voice,
+.book-subtitle {
+  letter-spacing: 0.08em;
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  .hero-intro {
+    font-size: 15px;
+  }
+}
