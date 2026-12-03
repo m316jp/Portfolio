@@ -530,7 +530,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 
 .hero-proof-label {
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -765,7 +765,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
   background: var(--ink);
   color: var(--paper);
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -847,7 +847,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 .news-tag {
   justify-self: start;
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1101,7 +1101,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 
 .meta-label {
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -1193,7 +1193,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 .book-publisher {
   margin-top: 24px;
   font-family: var(--font-en);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--night-gray);
@@ -1508,7 +1508,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 .award-highlight-badge {
   display: inline-block;
   font-family: var(--font-en);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -1863,7 +1863,7 @@ body.nav-open .nav-toggle-icon::after { transform: rotate(-45deg); }
 
 .magazine-issue {
   display: inline-block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   border: 1px solid var(--line);
@@ -2060,7 +2060,7 @@ a.event-card:hover {
 }
 
 .pickup-outlet {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--gray);
@@ -2425,7 +2425,7 @@ a.event-card:hover {
   margin-top: auto;
   padding-top: 14px;
   font-family: var(--font-en);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--gray-light);
 }
@@ -2715,7 +2715,7 @@ footer {
 
 .footer-copy {
   font-family: var(--font-en);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 
@@ -3106,7 +3106,7 @@ body.lightbox-open {
 }
 
 .contact-trust-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3em;
   color: var(--gray);
@@ -3477,6 +3477,8 @@ body.lightbox-open {
   .magazine-issue {
     padding: 2px 10px;
     margin-bottom: 8px;
+    font-size: 11px; /* 2列の狭いカードで号数が2行に割れないように */
+    letter-spacing: 0.02em;
   }
 
   .magazine-theme {
@@ -3643,5 +3645,247 @@ body.lightbox-open {
 
   .works-flow {
     margin-top: 56px;
+  }
+}
+
+/* ============================================================
+   トップのメディア実績を短く（2026-12-03）。media/ でも home.css を
+   使うため、トップのセクションだけに効かせる。
+   ============================================================ */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.event-grid .event-card--visual {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 0;
+  padding: 20px;
+}
+
+.event-grid .event-title {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.event-grid .event-host {
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .event-grid .event-card--visual {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .event-grid .event-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .event-grid .event-card--visual {
+    align-items: start;
+  }
+
+  .event-grid .event-format {
+    margin-bottom: 8px;
+    padding: 3px 10px;
+  }
+
+  .event-grid .event-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .event-grid .event-date {
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+  }
+
+  .event-grid .event-read-link {
+    margin-top: 8px;
+    white-space: normal; /* 横並びの狭い列では長いリンク名を折り返す */
+  }
+}
+
+@media (max-width: 600px) {
+  .media:not(.media-page) .tv-grid {
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .media:not(.media-page) .tv-card {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 14px 0;
+    gap: 6px;
+  }
+
+  .media:not(.media-page) .tv-card:hover {
+    transform: none;
+  }
+
+  .media:not(.media-page) .tv-program {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .media:not(.media-page) .tv-article-link {
+    margin-top: 6px;
+  }
+
+  /* カード全体がリンクなので、トップでは「詳細を見る」を省く */
+  .media:not(.media-page) .magazine-read-link {
+    display: none;
+  }
+
+  .media:not(.media-page) .magazine-theme {
+    margin-bottom: 0;
+  }
+}
+
+/* ヒーロー右：本人の写真＋小さな書籍カード（2026-12-03に書影から変更） */
+.hero-right--photo {
+  padding: 0;
+  align-items: stretch;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 30%;
+  display: block;
+}
+
+.hero-book {
+  position: absolute;
+  left: 24px;
+  /* ヒーローが画面より高いときも、最初の画面内に収める */
+  bottom: max(24px, calc(100% - 100svh + 24px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px 12px 12px;
+  background: rgba(18, 18, 17, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-md);
+  color: var(--night-text);
+  text-decoration: none;
+  transition: transform var(--dur-base) ease;
+}
+
+.hero-book:hover {
+  transform: translateY(-3px);
+}
+
+.hero-book-cover {
+  width: 56px;
+  border-radius: 3px;
+  display: block;
+}
+
+.hero-book-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-book-mark {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--night-gray);
+}
+
+.hero-book-title {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+
+.hero-book-meta {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--night-gray);
+}
+
+.profile-scenes--single {
+  grid-template-columns: 1fr;
+}
+
+.profile-scenes--single .scene--feature {
+  aspect-ratio: 21 / 9;
+}
+
+@media (max-width: 1024px) {
+  .hero-right--photo {
+    order: -1;
+    padding: 0;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    margin-top: var(--nav-h);
+  }
+
+  .hero-right--photo + .hero-left,
+  .hero:has(.hero-right--photo) .hero-left {
+    padding-top: 40px;
+  }
+
+  .hero-book {
+    left: 12px;
+    bottom: 12px;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+  }
+
+  .hero-book-cover {
+    width: 40px;
+  }
+
+  .hero-book-title {
+    font-size: 14px;
+  }
+
+  .hero-book-mark,
+  .hero-book-meta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-scenes--single .scene--feature {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* スマホ下部：「お問い合わせ」と「上へ戻る」を1列に並べ、重ならないようにする（2026-12-03） */
+@media (max-width: 768px) {
+  .mobile-floating-cta {
+    left: 16px;
+    right: 80px;
+    bottom: 16px;
+  }
+
+  .floating-btn {
+    padding: 15px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
   }
 }

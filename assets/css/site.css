@@ -264,11 +264,26 @@ html {
   }
 }
 
+/* スマホではメニューを2段に折り返さず、1行で横にスクロールできるようにする（2026-12-03） */
 @media (max-width: 600px) {
   .site-header .site-nav {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-right: -22px;
+    padding-right: 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .site-header .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-header .site-nav a {
+    flex: none;
   }
 }
 
