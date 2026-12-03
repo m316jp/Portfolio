@@ -2989,33 +2989,6 @@ body.lightbox-open {
   50% { box-shadow: 0 0 0 6px rgba(242, 196, 15, 0.1); }
 }
 
-/* works: offering bullets */
-.work-list {
-  list-style: none;
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.work-list li {
-  position: relative;
-  padding: 10px 0 10px 20px;
-  font-size: 13px;
-  line-height: 1.8;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--line);
-}
-
-.work-list li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 22px;
-  width: 12px;
-  height: 1px;
-  background: var(--ink);
-}
-
 /* CTA banner */
 .cta-banner {
   display: flex;
@@ -3606,14 +3579,39 @@ body.lightbox-open {
     margin-bottom: 40px;
   }
 
+  .works-grid {
+    gap: 12px;
+  }
+
   .work-card {
-    padding: 28px 22px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 22px 20px;
   }
 
   .work-icon {
     width: 40px;
     height: 40px;
-    margin-bottom: 16px;
+    margin-bottom: 0;
+  }
+
+  .work-title {
+    margin-bottom: 0;
+  }
+
+  .work-desc,
+  .work-proof {
+    grid-column: 1 / -1;
+  }
+
+  .work-desc {
+    margin-top: 14px;
+  }
+
+  .work-proof {
+    padding-top: 12px;
   }
 
   .works-flow {
