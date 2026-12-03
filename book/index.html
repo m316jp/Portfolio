@@ -680,9 +680,18 @@
       border: 0;
     }
 
+    .book-buy-quick { display: none; }
+
     @media (max-width: 900px) {
       .book-grid { grid-template-columns: 1fr; gap: 56px; }
       .book-visual { order: -1; }
+      .book-buy-quick {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .book-buy-quick .book-buy-btn { padding: 13px 22px; }
     }
 
     @media (max-width: 600px) {
@@ -765,8 +774,13 @@
           </div>
 
           <div class="book-visual">
-            <img src="../assets/images/book/ai-kaji-cover-with-band.webp" alt="AI×家事 書影" class="book-cover-large" loading="lazy">
+            <img src="../assets/images/book/ai-kaji-cover-with-band.webp" alt="AI×家事 書影" class="book-cover-large" fetchpriority="high">
             <p class="book-publisher">扶桑社 ／ 2026年3月発売</p>
+            <!-- スマホでは書影の直後に購入ボタンを出す（下の .book-buy まで遠いため。2026-12-03） -->
+            <div class="book-buy-quick">
+              <a class="book-buy-btn" href="https://amazon.co.jp/dp/4594101909" target="_blank" rel="noopener" data-cta="book-quick-amazon">Amazonで見る<span class="sr-only">（新しいタブで開きます）</span></a>
+              <a class="book-buy-btn book-buy-btn--rakuten" href="https://books.rakuten.co.jp/rb/18539586/" target="_blank" rel="noopener" data-cta="book-quick-rakuten">楽天ブックス<span class="sr-only">で見る（新しいタブで開きます）</span></a>
+            </div>
           </div>
         </div>
       </div>

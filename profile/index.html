@@ -198,7 +198,7 @@
 
     .profile-intro {
       display: grid;
-      grid-template-columns: 160px 1fr;
+      grid-template-columns: 200px 1fr;
       gap: clamp(20px, 4vw, 32px);
       align-items: start;
     }
@@ -315,6 +315,32 @@
 
     .bio p:last-child { margin: 0; font-size: var(--fs-body-sm); line-height: 1.9; }
 
+    .bio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-12);
+      margin: 0 0 var(--space-8);
+    }
+
+    .bio-head .bio-label { margin: 0; }
+
+    .bio-copy {
+      flex: none;
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font: 700 12px/1.4 var(--font-jp);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .bio-copy:hover { background: var(--ink); color: var(--paper); }
+    .bio-copy.is-copied { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
     .note {
       color: var(--gray);
       font-size: var(--fs-label);
@@ -394,7 +420,13 @@
       .site-header { align-items: flex-start; }
       .site-name { font-size: var(--fs-label); }
       .profile-intro { grid-template-columns: 1fr; }
-      .profile-intro img { width: 140px; }
+      /* 小さな切手サイズだと人物が伝わらないため、横幅いっぱいで上半身を見せる（2026-12-03） */
+      .profile-intro img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: 50% 22%;
+      }
       .facts, .timeline li { grid-template-columns: 1fr; }
       .facts dt { padding-bottom: 0; border-bottom: none; }
       .timeline li { gap: 0; }
@@ -527,5 +559,33 @@
   </main>
 
   <footer>© 2026 Miyazaki Mari. All rights reserved.</footer>
+  <script>
+    // 掲載用プロフィールを1クリックでコピーできるようにする（2026-12-03）
+    document.querySelectorAll('.bio').forEach(function (bio) {
+      if (!navigator.clipboard) return;
+      var label = bio.querySelector('.bio-label');
+      var head = document.createElement('div');
+      head.className = 'bio-head';
+      label.parentNode.insertBefore(head, label);
+      head.appendChild(label);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bio-copy';
+      btn.textContent = 'コピー';
+      btn.setAttribute('aria-label', label.textContent + 'をコピー');
+      head.appendChild(btn);
+      btn.addEventListener('click', function () {
+        var text = Array.prototype.map.call(bio.querySelectorAll('p:not(.bio-label)'), function (p) {
+          return p.textContent.trim();
+        }).join('\n');
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'コピーしました';
+          btn.classList.add('is-copied');
+          if (window.gtag) gtag('event', 'cta_click', { cta_location: 'profile-bio-copy' });
+          setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('is-copied'); }, 2000);
+        });
+      });
+    });
+  </script>
 </body>
 </html>

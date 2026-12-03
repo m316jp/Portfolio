@@ -3889,3 +3889,23 @@ body.lightbox-open {
     height: 52px;
   }
 }
+
+/* 5件のときに4列だと1枚だけ次の行に余るので、広い画面では5列で1行に並べる（2026-12-03） */
+@media (min-width: 1024px) {
+  .tv-grid:has(> :nth-child(5):last-child),
+  .magazine-grid:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* 5列だと幅が狭く「日本テ／レビ」と折り返すため、局名は1行のまま、日付はその下にそろえる */
+  .tv-grid:has(> :nth-child(5):last-child) .tv-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .tv-grid:has(> :nth-child(5):last-child) .tv-station-badge {
+    white-space: nowrap;
+  }
+}

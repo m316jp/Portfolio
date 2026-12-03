@@ -236,10 +236,26 @@ article blockquote p + p {
   color: var(--gray);
 }
 
+/* 読み終えた場所で押しやすいよう、文字リンクからボタンに（2026-12-03） */
 .article-share a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  border-bottom: 2px solid var(--accent);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.article-share a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--ink);
 }
 
