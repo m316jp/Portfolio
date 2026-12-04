@@ -4049,3 +4049,12 @@ body {
     font-size: 15px;
   }
 }
+
+/* 媒体名の途中（「ハフポ／スト」など）や「／」の前で折り返さず、「／」の後ろでだけ改行する（2026-12-04） */
+.contact-trust-names {
+  text-wrap: balance;
+}
+
+.contact-trust-names span {
+  display: inline-block;
+}

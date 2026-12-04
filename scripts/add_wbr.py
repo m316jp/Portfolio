@@ -27,7 +27,7 @@ TARGET_CLASSES = [
     "read-next-title", "news-title", "event-title", "cta-banner-title",
     "contact-success-title", "media-archive-title", "award-highlight-name",
     "award-highlight-subtitle", "book-catch", "book-subtitle", "hero-tagline",
-    "hero-expertise", "lead", "hero-intro", "web-media-lead",
+    "hero-expertise", "lead", "hero-intro", "web-media-lead", "contact-desc",
 ]
 
 KEEP_TOGETHER = ["わが家"]
