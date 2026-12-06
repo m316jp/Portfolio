@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 27 Nov 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>AIによって、既存の社会資源から引き出せる価値が変わる――わが家の図書館活用の変遷</title>
+      <link>https://miyazakimari.com/articles/ai-and-public-resources/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/ai-and-public-resources/</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0900</pubDate>
+      <category>図書館</category>
+      <description>家族5人で図書館を使う宮崎真理が、Google Apps Scriptでの貸出状況の一元管理、Amazonから予約へ進むブラウザ拡張、ブラウザを操作するAIを経て、MetaのAIエージェント「Muse」に75冊の予約枠の管理や雑誌の最新号の予約、選書の方針まで任せるようになった4段階。図書館は何も変わっていないのに届く本が増えたことから、社会資源の価値は利用する側の能力でも変わると考える。</description>
+    </item>
     <item>
       <title>記録するつもりのなかった会話から、まだ知らない自分を見つけたい。私がこれからのAIの記憶に期待すること</title>
       <link>https://miyazakimari.com/articles/what-i-expect-from-ai-memory/</link>

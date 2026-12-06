@@ -10,7 +10,7 @@ index.html の <article> 内と index.md の本文を書き換える。
 タイトル・説明文・関連記事など本文以外は書き換えない（H1が違う場合は警告だけ出す）。
 
 下書きの書き方:
-  ## 見出し / **太字** / [リンク](URL) / 表 / > 引用 / - 箇条書き
+  ## 見出し / ### 小見出し / **太字** / [リンク](URL) / 表 / > 引用 / - 箇条書き
   ![代替テキスト](/assets/images/articles/xxx.webp "キャプション")  → 画像
   画像の行を空行なしで2つ続ける     → 2枚並べて表示（スマホでは縦に並ぶ）
   *【画像：…】*                     → まだ画像がない目印。公開ページには出さない
@@ -82,7 +82,9 @@ def to_html(body):
             continue
         if is_placeholder(b):
             continue
-        if b.startswith("## "):
+        if b.startswith("### "):
+            out.append(f"<h3>{inline(b[4:].strip())}</h3>")
+        elif b.startswith("## "):
             out.append(f"<h2>{inline(b[3:].strip())}</h2>")
         elif all(l.startswith("|") for l in lines) and len(lines) >= 2:
             rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]

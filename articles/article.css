@@ -131,6 +131,19 @@ article h2:first-of-type {
   margin-top: 72px;
 }
 
+/* 節の中の小見出し（下書きの ###） */
+article h3 {
+  margin: 56px 0 18px;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+  font-size: clamp(19px, 2.4vw, 21px);
+  line-height: 1.6;
+}
+
+article h2 + h3 {
+  margin-top: 0;
+}
+
 article p {
   margin-bottom: 26px;
 }
