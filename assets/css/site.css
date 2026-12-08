@@ -225,6 +225,26 @@ html {
   text-underline-offset: 6px;
 }
 
+.mobile-contact-link {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--ink, #141413);
+  color: var(--paper, #f7f6f2);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mobile-contact-link:hover {
+  background: var(--accent, #f2c40f);
+  color: var(--ink, #141413);
+}
+
 .nav-links a {
   display: flex;
   align-items: center;
@@ -266,26 +286,23 @@ html {
   }
 }
 
-/* スマホではメニューを2段に折り返さず、1行で横にスクロールできるようにする（2026-12-03） */
+/* スマホではサイト名と同じ行にお問い合わせを置く。 */
 @media (max-width: 600px) {
+  .site-header {
+    column-gap: 8px;
+  }
+
+  .site-header > .mobile-contact-link {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+
   .site-header .site-nav {
-    flex-wrap: nowrap;
     gap: 0 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin-right: -22px;
-    padding-right: 22px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 
-  .site-header .site-nav::-webkit-scrollbar {
+  .site-header .site-nav .site-nav-contact {
     display: none;
-  }
-
-  .site-header .site-nav a {
-    flex: none;
   }
 }
 

@@ -295,8 +295,8 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/home.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v=20261208-3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208">
 </head>
 
 <body>
@@ -311,20 +311,23 @@
       <li><a href="/media/">実績</a></li>
       <li><a href="#contact">お問い合わせ</a></li>
     </ul>
-    <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="nav-overlay" aria-expanded="false">
+    <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="nav-overlay" aria-expanded="false" aria-haspopup="dialog">
       <span class="nav-toggle-icon" aria-hidden="true"></span>
     </button>
   </nav>
 
   <!-- Mobile Editorial Index -->
-  <div class="nav-overlay" id="nav-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="メニュー">
+  <dialog class="nav-overlay" id="nav-overlay" aria-label="メニュー">
+    <button class="nav-overlay-close" type="button" aria-label="メニューを閉じる" autofocus>
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <div class="nav-overlay-inner">
       <ul class="nav-overlay-list">
         <li class="nav-overlay-item">
           <a href="/profile/">
-            <span class="nav-overlay-num">01</span>
+            <span class="nav-overlay-num" aria-hidden="true">01</span>
             <span class="nav-overlay-text">
-              <span class="nav-overlay-en">Profile</span>
+              <span class="nav-overlay-en" aria-hidden="true">Profile</span>
               <span class="nav-overlay-jp">プロフィール</span>
             </span>
             <span class="nav-overlay-arrow" aria-hidden="true">
@@ -334,9 +337,9 @@
         </li>
         <li class="nav-overlay-item">
           <a href="/articles/">
-            <span class="nav-overlay-num">02</span>
+            <span class="nav-overlay-num" aria-hidden="true">02</span>
             <span class="nav-overlay-text">
-              <span class="nav-overlay-en">Essays</span>
+              <span class="nav-overlay-en" aria-hidden="true">Essays</span>
               <span class="nav-overlay-jp">読みもの</span>
             </span>
             <span class="nav-overlay-arrow" aria-hidden="true">
@@ -346,9 +349,9 @@
         </li>
         <li class="nav-overlay-item">
           <a href="/book/">
-            <span class="nav-overlay-num">03</span>
+            <span class="nav-overlay-num" aria-hidden="true">03</span>
             <span class="nav-overlay-text">
-              <span class="nav-overlay-en">Book</span>
+              <span class="nav-overlay-en" aria-hidden="true">Book</span>
               <span class="nav-overlay-jp">著書</span>
             </span>
             <span class="nav-overlay-arrow" aria-hidden="true">
@@ -358,9 +361,9 @@
         </li>
         <li class="nav-overlay-item">
           <a href="/media/">
-            <span class="nav-overlay-num">04</span>
+            <span class="nav-overlay-num" aria-hidden="true">04</span>
             <span class="nav-overlay-text">
-              <span class="nav-overlay-en">Media</span>
+              <span class="nav-overlay-en" aria-hidden="true">Media</span>
               <span class="nav-overlay-jp">実績</span>
             </span>
             <span class="nav-overlay-arrow" aria-hidden="true">
@@ -370,9 +373,9 @@
         </li>
         <li class="nav-overlay-item">
           <a href="#contact">
-            <span class="nav-overlay-num">05</span>
+            <span class="nav-overlay-num" aria-hidden="true">05</span>
             <span class="nav-overlay-text">
-              <span class="nav-overlay-en">Contact</span>
+              <span class="nav-overlay-en" aria-hidden="true">Contact</span>
               <span class="nav-overlay-jp">お問い合わせ</span>
             </span>
             <span class="nav-overlay-arrow" aria-hidden="true">
@@ -385,7 +388,7 @@
         生成AIで、<br>暮らしをラクに。
       </p>
     </div>
-  </div>
+  </dialog>
 
   <!-- HERO -->
   <section class="hero" id="top">
@@ -394,14 +397,16 @@
       <h1 class="hero-name">宮崎 真理</h1>
       <span class="hero-name-ruby">MIYAZAKI MARI</span>
       <p class="hero-expertise">『AI×家事』著者<br><span>家事・子育て・家庭学習の<wbr>生成AI活用</span></p>
+      <a href="#contact" class="btn-primary hero-mobile-contact" data-cta="hero">お仕事のご相談 <span aria-hidden="true">→</span></a>
       <p class="hero-tagline"><strong>生成AIで、<wbr>暮らしを<wbr>ラクに。</strong></p>
       <p class="hero-intro">小さすぎて、<wbr>誰も<wbr>解決してくれなかったわが家だけの<wbr>困りごと。<wbr>生成AIを<wbr>使えば、<wbr>それを<wbr>自分たちで<wbr>仕組みに<wbr>して<wbr>解決できる。<br>
         元技術職、<wbr>10年の<wbr>専業主婦と<wbr>いう<wbr>経験から、<wbr>家庭の<wbr>仕組みづくりを<wbr>実践・提案しています。
       </p>
       <dl class="hero-proof">
         <div class="hero-proof-row hero-proof-row--award">
-          <dt class="hero-proof-label">Award</dt>
+          <dt class="sr-only">受賞・選出</dt>
           <dd class="hero-proof-value"><a href="#award" data-cta="hero-award"><strong>WOMAN AI AWARD 2026</strong> ライフ・イノベーター賞 受賞</a></dd>
+          <dd class="hero-proof-value">Women AI Initiative Japan 初代「WOMAN AI アンバサダー」に選出</dd>
         </div>
         <div class="hero-proof-row">
           <dt class="hero-proof-label">TV</dt>
@@ -409,7 +414,7 @@
         </div>
       </dl>
       <div class="hero-cta">
-        <a href="#contact" class="btn-primary" data-cta="hero">取材・出演・執筆・対談を相談する →</a>
+        <a href="#contact" class="btn-primary hero-desktop-contact" data-cta="hero">取材・出演・執筆・対談を相談する →</a>
         <a href="/media/" class="btn-secondary" data-cta="hero-media">実績を見る</a>
       </div>
 
@@ -487,14 +492,10 @@
             約10年の専業主婦生活を経て、2023年から生成AIを家庭で使い続けています。
           </p>
           <p>
-            技術職のころから好きだったのは、データから次を考えること。家にいた10年で見てきたのは、数字にならない暮らしの困りごとでした。生成AIを使い始めて、この2つがやっとつながりました。
-            今は、わが家に合う道具をAIと作り、使いながら直し続けています。
+            技術職のころから好きだったのは、データから次を考えること。家にいた10年で見てきたのは、数字にならない暮らしの困りごとでした。
           </p>
           <p>
-            <strong>NHK・日本テレビ・フジテレビ</strong>などへの出演のほか、講談社「with class」でコラムを連載。執筆・取材・監修の記事は14媒体・50本以上。
-          </p>
-          <p>
-            2026年、<strong>「WOMAN AI AWARD 2026」ライフ・イノベーター賞</strong>を受賞。同年、Women AI Initiative Japanの初代「WOMAN AI アンバサダー」に選出。
+            家庭は誰もが関わる身近な領域なのに、家ごとの事情が大きすぎてビジネスや画一的なサービスになりにくく、これまで技術の目が十分に向いてきませんでした。でも生成AIの登場で、個別の暮らしに合わせた解決ができるようになり、私の中の2つがやっとつながりました。今は、わが家に合う道具をAIと作り、使いながら直し続けています。
           </p>
           <p class="profile-more"><a class="articles-more-link" href="profile/">経歴・掲載用プロフィールを見る →</a></p>
           <div class="profile-sns">
@@ -898,11 +899,11 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
     <div class="container">
       <div class="contact-inner">
         <span class="section-label">Contact</span>
-        <h2 class="section-title">お問い合わせ</h2>
+        <h2 class="section-title" id="contact-title">お問い合わせ</h2>
         <p class="contact-desc">
           テレビ・雑誌・動画・SNS等の<wbr>取材や<wbr>出演、<wbr>記事執筆、<wbr>対談・<wbr>コラボレーションなど、<wbr>お気軽に<wbr>ご連絡ください。
         </p>
@@ -992,7 +993,7 @@
     </svg>
   </button>
 
-  <script src="/assets/js/home.js"></script>
+  <script src="/assets/js/home.js?v=20261208"></script>
   <script src="/assets/js/image-zoom.js"></script>
 
   <div class="grain-overlay" aria-hidden="true"></div>

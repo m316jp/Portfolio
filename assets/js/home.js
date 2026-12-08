@@ -1,15 +1,17 @@
 // トップページと実績ページ（/media/）の共通スクリプト
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
-const observer = new IntersectionObserver((entries) => {
+const canObserve = typeof IntersectionObserver === 'function';
+const revealObserver = canObserve ? new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }) : null;
 
-reveals.forEach(el => observer.observe(el));
+reveals.forEach(el => revealObserver?.observe(el));
 
 // ヒーロー「AIを使ってみたら」タイピング演出
 (function initTypewriter() {
@@ -58,14 +60,14 @@ reveals.forEach(el => observer.observe(el));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 見出しを行ごとに分割し、マスクの下から立ち上げる
-  if (!reduce) {
+  if (!reduce && canObserve) {
     document.querySelectorAll('.section-title').forEach(title => {
       const lines = title.innerHTML.split(/<br\s*\/?>/i);
       title.innerHTML = lines.map(l =>
         '<span class="line"><span class="line-inner">' + l + '</span></span>'
       ).join('');
       title.querySelectorAll('.line-inner').forEach((el, i) => {
-        el.style.transitionDelay = (i * 0.12) + 's';
+        el.style.animationDelay = (i * 0.12) + 's';
       });
     });
     const titleObserver = new IntersectionObserver(entries => {
@@ -101,16 +103,16 @@ reveals.forEach(el => observer.observe(el));
 // TV・雑誌カードのstagger
 ['.tv-grid .tv-card', '.magazine-grid .magazine-card'].forEach(selector => {
   document.querySelectorAll(selector).forEach((card, i) => {
-    card.style.transitionDelay = `${i * 0.1}s`;
+    card.style.animationDelay = `${i * 0.1}s`;
     card.classList.add('reveal');
-    observer.observe(card);
+    revealObserver?.observe(card);
   });
 });
 
 // 見出しの手書きマーカー（スクロールで線が引かれる）
 (function initMarkers() {
   const titles = document.querySelectorAll('.section-title');
-  if (!titles.length) return;
+  if (!titles.length || !canObserve) return;
   const svgNS = 'http://www.w3.org/2000/svg';
   titles.forEach(t => {
     const svg = document.createElementNS(svgNS, 'svg');
@@ -172,16 +174,14 @@ window.addEventListener('scroll', () => {
 
 // Mobile CTA Visibility
 const mobileCta = document.getElementById('mobile-cta');
+const contactSection = document.getElementById('contact');
+const heroContact = document.querySelector('.hero-mobile-contact');
 window.addEventListener('scroll', () => {
-  const contactEl = document.getElementById('contact');
-  const contactInView = contactEl &&
-    window.scrollY + window.innerHeight > contactEl.offsetTop + 120;
-  if (window.scrollY > 500 && window.innerWidth <= 768 && !contactInView) {
-    mobileCta.classList.add('visible');
-  } else {
-    mobileCta.classList.remove('visible');
-  }
-});
+  const contactInView = contactSection && contactSection.getBoundingClientRect().top < window.innerHeight - 120;
+  const heroContactHasPassed = !heroContact || heroContact.getBoundingClientRect().bottom <= nav.offsetHeight;
+  mobileCta?.classList.toggle('visible',
+    window.scrollY > 500 && window.innerWidth <= 768 && heroContactHasPassed && !contactInView);
+}, { passive: true });
 
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -224,53 +224,42 @@ lightboxImages.forEach(img => {
   });
 });
 
-// Mobile editorial index — open/close + smooth scroll
+// Mobile editorial index
 (function initMobileNav() {
   const toggle = document.querySelector('.nav-toggle');
   const overlay = document.getElementById('nav-overlay');
   if (!toggle || !overlay) return;
-
-  const body = document.body;
-
-  function open() {
-    body.classList.add('nav-open');
-    overlay.classList.add('is-open');
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'メニューを閉じる');
-    overlay.setAttribute('aria-hidden', 'false');
-  }
-
-  function close() {
-    body.classList.remove('nav-open');
-    overlay.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'メニューを開く');
-    overlay.setAttribute('aria-hidden', 'true');
-  }
+  const mobile = window.matchMedia('(max-width: 768px)');
+  const closeButton = overlay.querySelector('.nav-overlay-close');
+  const links = overlay.querySelectorAll('a');
+  const menuItems = [closeButton, ...links];
 
   toggle.addEventListener('click', () => {
-    if (overlay.classList.contains('is-open')) close();
-    else open();
+    toggle.focus({ preventScroll: true });
+    overlay.showModal();
+    document.body.classList.add('nav-open');
+    toggle.setAttribute('aria-expanded', 'true');
   });
 
-  overlay.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      const href = link.getAttribute('href');
-      close();
-      setTimeout(() => {
-        const target = document.querySelector(href);
-        if (!target) return;
-        const navEl = document.querySelector('nav');
-        const navH = navEl ? navEl.getBoundingClientRect().height : 56;
-        const top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }, 320);
-    });
+  closeButton.addEventListener('click', () => overlay.close());
+  links.forEach(link => {
+    link.addEventListener('click', () => overlay.close());
   });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+  overlay.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const current = menuItems.indexOf(document.activeElement);
+    if (current < 0) return;
+    const direction = event.shiftKey ? -1 : 1;
+    const next = (current + direction + menuItems.length) % menuItems.length;
+    event.preventDefault();
+    menuItems[next].focus();
+  });
+  overlay.addEventListener('close', () => {
+    document.body.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+  mobile.addEventListener('change', () => {
+    if (!mobile.matches && overlay.open) overlay.close();
   });
 })();
 

@@ -144,8 +144,8 @@
     .article-card { display:block; padding:24px 0; border-bottom:1px solid var(--line); text-decoration:none; transition:background-color .18s ease; }
     .article-info { display:grid; grid-template-columns:minmax(0,1fr) 104px; column-gap:28px; align-items:start; }
     .article-meta { display:contents; }
-    .article-tag { grid-column:1; grid-row:1; margin:0 0 10px; font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--accent); }
-    .article-meta time { grid-column:2; grid-row:1 / span 3; padding-top:3px; font:400 11px/1.5 var(--en); color:var(--muted); text-align:right; }
+    .article-tag { grid-column:1; grid-row:1; margin:0 0 10px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--ink-soft); }
+    .article-meta time { grid-column:2; grid-row:1 / span 3; padding-top:3px; font:400 12px/1.5 var(--en); color:var(--muted); text-align:right; }
     .article-title { grid-column:1; grid-row:2; margin:0; max-width:34em; font-family:var(--sans); font-size:clamp(18px,1.7vw,22px); font-weight:700; line-height:1.6; letter-spacing:.03em; overflow-wrap:break-word; text-wrap:balance; }
     .article-card:hover, .article-card:focus-visible { background:var(--white); }
     .article-card:hover .article-title, .article-card:focus-visible .article-title { text-decoration:underline; text-decoration-thickness:2px; text-decoration-color:var(--accent); text-underline-offset:7px; }
@@ -186,8 +186,8 @@
       .article-card { padding:18px 0 20px; }
       .article-info { grid-template-columns:minmax(0,1fr); gap:0; }
       .article-meta { display:flex; justify-content:space-between; align-items:baseline; grid-column:1; grid-row:1; margin-bottom:10px; }
-      .article-tag { margin:0; font-size:10px; }
-      .article-meta time { grid-column:auto; grid-row:auto; padding:0; font-size:10px; }
+      .article-tag { margin:0; }
+      .article-meta time { grid-column:auto; grid-row:auto; padding:0; }
       .article-title { grid-column:1; grid-row:2; font-size:18px; line-height:1.65; }
       .archive-end { display:block; margin-top:32px; padding:20px 0 32px; }
       .archive-end a { margin-top:12px; }
@@ -197,13 +197,14 @@
       .article-card, .start-here a { transition:none; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208">
 </head>
 <body>
   <a class="skip-link" href="#articles">記事へ進む</a>
   <header class="site-header">
     <a class="site-name" href="/">宮崎 真理｜AI✕家事</a>
-    <nav class="site-nav" aria-label="サイトナビゲーション"><a class="nav-profile" href="/profile/">プロフィール</a><a href="/articles/" aria-current="page">読みもの</a><a href="/book/">著書</a><a href="/media/">実績</a><a href="/#contact">お問い合わせ</a></nav>
+    <a class="mobile-contact-link" href="/#contact">お問い合わせ</a>
+    <nav class="site-nav" aria-label="サイトナビゲーション"><a class="nav-profile" href="/profile/">プロフィール</a><a href="/articles/" aria-current="page">読みもの</a><a href="/book/">著書</a><a href="/media/">実績</a><a class="site-nav-contact" href="/#contact">お問い合わせ</a></nav>
   </header>
   <main>
     <nav class="breadcrumb" aria-label="パンくずリスト">
