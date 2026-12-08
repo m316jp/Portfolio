@@ -599,7 +599,8 @@ body > nav {
   transform: translateY(-2px);
 }
 
-.hero-mobile-contact {
+.hero-mobile-contact,
+.hero-works-link {
   display: none;
 }
 
@@ -3368,6 +3369,22 @@ body.lightbox-open {
 @media (max-width: 600px) {
   .hero-name {
     font-size: 46px;
+  }
+
+  .hero-left .hero-mobile-contact {
+    margin-bottom: 2px;
+  }
+
+  .hero-works-link {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .hero-cta {
