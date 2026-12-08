@@ -111,7 +111,7 @@ reveals.forEach(el => revealObserver?.observe(el));
 
 // 見出しの手書きマーカー（スクロールで線が引かれる）
 (function initMarkers() {
-  const titles = document.querySelectorAll('.section-title');
+  const titles = document.querySelectorAll('.section-title:not(#profile h2)');
   if (!titles.length || !canObserve) return;
   const svgNS = 'http://www.w3.org/2000/svg';
   titles.forEach(t => {
