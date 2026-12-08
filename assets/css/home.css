@@ -469,6 +469,12 @@ body > nav {
   margin-bottom: 28px;
 }
 
+.hero-intro span,
+.hero-proof-row--award .hero-proof-value span {
+  display: inline-block;
+  max-width: 100%;
+}
+
 /* typewriter mechanics */
 .type-wrap {
   position: relative;
@@ -548,8 +554,7 @@ body > nav {
   text-decoration: none;
 }
 
-.hero-proof-value a:hover,
-.hero-proof-value a:focus-visible {
+.hero-proof-value a:is(:hover, :focus-visible) > span {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -992,8 +997,10 @@ body > nav {
 
 .profile-photo {
   width: 100%;
+  aspect-ratio: 5 / 4;
   border-radius: var(--radius-md);
   object-fit: cover;
+  object-position: 50% 75%;
 }
 
 /* scenes */
