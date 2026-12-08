@@ -59,7 +59,7 @@
 - [ ] トップの「最新情報」（`#news`）に載せる場合は新しい順に5件までにし、古いものから外す。
 
 - [ ] リンクは可能な限り配信元（集英社オンライン・ESSE online・with class など）の直リンクを使う。**Yahoo!ニュース等の転載・シンジケーション先のURLは数ヶ月で消えて404になることがある**ので、転載先しか無い場合も配信元の直リンクを優先して探す。既に転載URLしか手元に無いときは、あとで配信元URLが見つかったら差し替えられるようメモを残す。
-- [ ] 対応するJSON-LD `NewsArticle`（ItemList内）も追加・更新する。`publisher.name`は実際の配信元名にする（「〇〇 / Yahoo!ニュース」のような転載併記はリンクを直リンクに変えたら外す）。
+- [ ] 掲載・寄稿記事のJSON-LD `NewsArticle` は `media/index.html` の `ItemList` に追加し、件数と順番をそろえる。`publisher.name`は実際の配信元名にする（「〇〇 / Yahoo!ニュース」のような転載併記はリンクを直リンクに変えたら外す）。トップの「Web記事 Pick Up」を差し替えたときは、`index.html` の `#featured-press` の記事名・URL・順番も表示に合わせる。
 - [ ] 受賞・テレビ出演・書籍・連載開始など大きな実績は、`profile/index.html` の「経歴」年表と冒頭の「情報は〇〇時点」、JSON-LDの `dateModified`、`llms.txt` にも反映し、`python3 scripts/build_llms_full.py` を実行する。
 - [ ] 新しい媒体（今までこのサイトに登場していない媒体名）を追加したときは、Web記事セクションの `<p class="web-media-lead">執筆コラムから取材記事まで、これまでにX媒体・50本以上。</p>` の媒体数（X）を `index.html` と `media/index.html` の両方で、媒体名の並び（`.media-outlets`）を `media/index.html` で実際の数に更新する（2026-12-03にトップからは媒体名の並びを外した）。目立たせなくていい実績は、`media/index.html` の「媒体別の記事一覧」内に追加すればよい。
 
