@@ -454,10 +454,6 @@ body > nav {
   margin-bottom: 20px;
 }
 
-.hero-expertise span {
-  font-size: clamp(13px, 1.1vw, 15px);
-}
-
 .hero-tagline {
   margin-bottom: 18px;
 }
