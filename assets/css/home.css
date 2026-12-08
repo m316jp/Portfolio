@@ -548,17 +548,18 @@ body > nav {
   text-decoration: none;
 }
 
+.hero-proof-value a:hover,
+.hero-proof-value a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hero-proof-value strong {
   font-family: var(--font-en);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.04em;
   margin-right: 6px;
-  background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%);
-}
-
-.hero-proof-value a:hover strong {
-  background: linear-gradient(transparent 0, var(--accent) 0);
 }
 
 .hero-proof-item {
