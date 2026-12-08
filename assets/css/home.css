@@ -992,11 +992,30 @@ body > nav {
 }
 
 .profile-photo {
+  display: block;
+  overflow: hidden;
   width: 100%;
   aspect-ratio: 5 / 4;
   border-radius: var(--radius-md);
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 75%;
+}
+
+@media (min-width: 1025px) {
+  .profile-photo {
+    aspect-ratio: 9 / 10;
+  }
+
+  .profile-photo img {
+    object-position: 45% 45%;
+    transform: scale(1.33);
+    transform-origin: 45% 45%;
+  }
 }
 
 /* scenes */
