@@ -536,7 +536,7 @@ body > nav {
 
 .hero-proof-value {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.05em;
   line-height: 1.7;
@@ -552,14 +552,6 @@ body > nav {
 .hero-proof-value a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-
-.hero-proof-value strong {
-  font-family: var(--font-en);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-right: 6px;
 }
 
 .hero-proof-item {
