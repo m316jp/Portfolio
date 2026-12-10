@@ -26,7 +26,7 @@ TARGET_CLASSES = [
     "article-title", "articles-title", "start-q", "related-title", "related-question",
     "read-next-title", "news-title", "event-title", "cta-banner-title",
     "contact-success-title", "media-archive-title", "award-highlight-name",
-    "award-highlight-subtitle", "book-catch", "book-subtitle", "hero-tagline",
+    "award-highlight-subtitle", "magazine-theme", "book-catch", "book-subtitle", "hero-tagline",
     "hero-expertise", "lead", "hero-intro", "web-media-lead", "contact-desc",
 ]
 

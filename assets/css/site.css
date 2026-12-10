@@ -99,6 +99,7 @@ h4,
 .media-archive-title,
 .award-highlight-name,
 .award-highlight-subtitle,
+.magazine-theme,
 .book-catch,
 .book-subtitle,
 .hero-tagline,
@@ -128,6 +129,7 @@ h4,
   .media-archive-title,
   .award-highlight-name,
   .award-highlight-subtitle,
+  .magazine-theme,
   .book-catch,
   .book-subtitle,
   .hero-tagline,
@@ -138,6 +140,16 @@ h4,
   .contact-desc {
     word-break: keep-all;
     overflow-wrap: anywhere;
+  }
+
+  /* Safariの text-wrap: pretty は段落の全行を手前で折り返すため、日本語では右端が大きくガタつく。
+     Safariでは通常の折り返しに戻す（記事本文と同じ理由。2026-12-10） */
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: wrap;
   }
 }
 

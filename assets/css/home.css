@@ -3703,6 +3703,7 @@ body.lightbox-open {
 .event-grid .event-card--visual {
   grid-template-columns: 1fr;
   align-items: start;
+  align-content: start; /* 高さをそろえたカードで、余った高さを写真と本文の間に配らない（2026-12-10） */
   gap: 18px;
   margin-bottom: 0;
   padding: 20px;
@@ -3717,20 +3718,34 @@ body.lightbox-open {
   line-height: 1.7;
 }
 
+/* 見出し・主催・日時は、意味のまとまり（.ph）の途中では折り返さない。
+   Safariは文節改行に対応しておらず「「」だけが行末に残ったり「女子／会」と切れたりしたため（2026-12-10） */
+.event-title .ph,
+.event-host .ph,
+.event-date .ph {
+  display: inline-block;
+}
+
+/* リンクは黄色の下線だけにする（ブラウザ標準の下線と二重にならないように） */
+.event-read-link {
+  text-decoration: none;
+}
+
 @media (max-width: 900px) {
   .event-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 
+  /* 2026-12-10：横に小さな画像を置くと文字の列が狭く、iPhoneで見出しやリンクが細切れに折り返したため、画像を上に置いて文字を全幅にした */
   .event-grid .event-card--visual {
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 14px;
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 16px 20px;
   }
 
   .event-grid .event-image {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
   }
 
   .event-grid .event-card--visual {
@@ -3753,8 +3768,7 @@ body.lightbox-open {
   }
 
   .event-grid .event-read-link {
-    margin-top: 8px;
-    white-space: normal; /* 横並びの狭い列では長いリンク名を折り返す */
+    margin-top: 10px;
   }
 }
 
@@ -3878,6 +3892,16 @@ body.lightbox-open {
     min-height: 0;
     aspect-ratio: 16 / 10;
     margin-top: var(--nav-h);
+    min-width: 0;
+    width: 100%;
+    align-self: start;
+  }
+
+  /* Safariでは写真の元の大きさに引っぱられて枠が画面幅より26px広がり、横スクロールが出ていた。
+     写真を枠いっぱいに重ね、枠の大きさは幅と比率だけで決める（2026-12-10） */
+  .hero-right--photo .hero-photo {
+    position: absolute;
+    inset: 0;
   }
 
   .hero-right--photo + .hero-left,
@@ -4099,4 +4123,14 @@ body {
 
 .contact-trust-names span {
   display: inline-block;
+}
+
+/* 3行前後の説明文は、行末がガタつかないよう両端をそろえる（2026-12-10） */
+.award-highlight-desc,
+.articles-excerpt,
+.work-desc,
+.works-step-desc,
+.works-lead,
+.news-featured-description {
+  text-align: justify;
 }
