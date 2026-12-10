@@ -945,9 +945,10 @@ body > nav {
   margin-bottom: 24px;
 }
 
-/* 行末がガタつかないよう両端をそろえる（2026-12-10） */
+/* 行末がガタつかないよう両端をそろえる。Safariは text-wrap: pretty で全行を手前で折り返し右端に余白が出るため、通常の折り返しに戻す（2026-12-10） */
 .profile-text p:not(.profile-more) {
   text-align: justify;
+  text-wrap: wrap;
 }
 
 .profile-text strong {
