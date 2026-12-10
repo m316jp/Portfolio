@@ -4134,3 +4134,8 @@ body {
 .news-featured-description {
   text-align: justify;
 }
+
+/* フォーム下の注記：返信がないときの連絡先（2026-12-10） */
+.contact-form-note { line-height: 1.9; }
+.contact-form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.contact-form-note .ph, .contact-success-desc .ph { display: inline-block; }
