@@ -409,6 +409,28 @@ lightbox.addEventListener('close', () => {
   const submitBtn = document.getElementById('contact-submit');
   if (!form || !success || !submitBtn) return;
 
+  // どのページから来て、どのボタンで問い合わせたかを送信内容に添える（2026-12-10）
+  const sourceInput = form.querySelector('input[name="閲覧していたページ"]');
+  const buttonInput = form.querySelector('input[name="押したボタン"]');
+  let sourcePage = '直接アクセス';
+  try {
+    if (document.referrer) {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin) {
+        sourcePage = ref.pathname === '/' ? 'トップページ' : decodeURIComponent(ref.pathname);
+      } else {
+        sourcePage = '外部サイト（' + ref.hostname + '）';
+      }
+    }
+  } catch (err) { /* 読めなければ既定値のまま */ }
+  if (sourceInput) sourceInput.value = sourcePage;
+  if (buttonInput) buttonInput.value = 'なし';
+  document.querySelectorAll('[data-cta]').forEach(el => {
+    el.addEventListener('click', () => {
+      if (buttonInput) buttonInput.value = el.dataset.cta;
+    });
+  });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     submitBtn.disabled = true;
@@ -424,7 +446,11 @@ lightbox.addEventListener('close', () => {
       success.hidden = false;
       success.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (typeof gtag === 'function') {
-        gtag('event', 'generate_lead', { form_id: 'contact-form' });
+        gtag('event', 'generate_lead', {
+          form_id: 'contact-form',
+          source_page: sourcePage,
+          cta_location: buttonInput ? buttonInput.value : ''
+        });
       }
     } catch (err) {
       // AJAXが失敗したら通常送信にフォールバック（submit()はこのハンドラを再発火しない）

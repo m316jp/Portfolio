@@ -264,7 +264,7 @@
       <li><a href="/articles/">読みもの</a></li>
       <li><a href="/book/">著書</a></li>
       <li><a href="/media/">実績</a></li>
-      <li><a href="#contact">お問い合わせ</a></li>
+      <li><a href="#contact" data-cta="nav">お問い合わせ</a></li>
     </ul>
     <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="nav-overlay" aria-expanded="false" aria-haspopup="dialog">
       <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -327,7 +327,7 @@
           </a>
         </li>
         <li class="nav-overlay-item">
-          <a href="#contact">
+          <a href="#contact" data-cta="menu">
             <span class="nav-overlay-num" aria-hidden="true">05</span>
             <span class="nav-overlay-text">
               <span class="nav-overlay-en" aria-hidden="true">Contact</span>
@@ -868,6 +868,8 @@
         </p>
         <form class="contact-form" action="https://formspree.io/f/xvzwakrg" method="POST" id="contact-form">
           <input type="hidden" name="_subject" value="【ポートフォリオ】お問い合わせ">
+          <input type="hidden" name="閲覧していたページ" value="">
+          <input type="hidden" name="押したボタン" value="">
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="contact-form-row">
             <div class="contact-form-group">
@@ -925,7 +927,7 @@
     </nav>
     <div class="footer-bottom">
       <span class="footer-name">宮崎 真理 | AI✕家事</span>
-      <span class="footer-copy">© 2026 Miyazaki Mari. All rights reserved.</span>
+      <span class="footer-copy">© Miyazaki Mari. All rights reserved.</span>
     </div>
   </footer>
 
@@ -940,7 +942,7 @@
 
   <!-- Mobile Floating CTA -->
   <div class="mobile-floating-cta" id="mobile-cta">
-    <a href="#contact" class="floating-btn">
+    <a href="#contact" class="floating-btn" data-cta="floating">
       お問い合わせ
     </a>
   </div>
@@ -952,7 +954,7 @@
     </svg>
   </button>
 
-  <script src="/assets/js/home.js?v=20261208-2"></script>
+  <script src="/assets/js/home.js?v=20261210-1"></script>
   <script src="/assets/js/image-zoom.js"></script>
 
   <div class="grain-overlay" aria-hidden="true"></div>
