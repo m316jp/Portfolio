@@ -945,6 +945,11 @@ body > nav {
   margin-bottom: 24px;
 }
 
+/* 行末がガタつかないよう両端をそろえる（2026-12-10） */
+.profile-text p:not(.profile-more) {
+  text-align: justify;
+}
+
 .profile-text strong {
   font-weight: 700;
   color: var(--ink);
