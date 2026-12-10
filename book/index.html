@@ -760,8 +760,8 @@
               </div>
             </div>
             <div class="book-buy">
-              <a class="book-buy-btn" href="https://amazon.co.jp/dp/4594101909" target="_blank" rel="noopener">Amazonで見る<span class="sr-only">（新しいタブで開きます）</span></a>
-              <a class="book-buy-btn book-buy-btn--rakuten" href="https://books.rakuten.co.jp/rb/18539586/" target="_blank" rel="noopener">楽天ブックスで見る<span class="sr-only">（新しいタブで開きます）</span></a>
+              <a class="book-buy-btn" href="https://amazon.co.jp/dp/4594101909" target="_blank" rel="noopener" data-cta="book-main-amazon">Amazonで見る<span class="sr-only">（新しいタブで開きます）</span></a>
+              <a class="book-buy-btn book-buy-btn--rakuten" href="https://books.rakuten.co.jp/rb/18539586/" target="_blank" rel="noopener" data-cta="book-main-rakuten">楽天ブックスで見る<span class="sr-only">（新しいタブで開きます）</span></a>
               <p class="book-buy-note">全国書店でも発売中。電子書籍（Kindle）でもお読みいただけます。</p>
               <p class="book-buy-news">2026年6月2日、Amazon Kindle日替わりセール対象に選ばれました。</p>
               <p class="book-buy-news">2026年5月、マイナビ子育て様のプレゼントキャンペーン賞品に選ばれました。</p>
@@ -856,8 +856,8 @@
     <div class="book-block">
       <div class="container">
         <div class="book-review-links">
-          <a href="https://www.amazon.co.jp/dp/4594101909#customerReviews" target="_blank" rel="noopener">Amazon のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
-          <a href="https://books.rakuten.co.jp/rb/18539586/#itemReview" target="_blank" rel="noopener">楽天ブックス のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
+          <a href="https://www.amazon.co.jp/dp/4594101909#customerReviews" target="_blank" rel="noopener" data-cta="book-review-amazon">Amazon のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
+          <a href="https://books.rakuten.co.jp/rb/18539586/#itemReview" target="_blank" rel="noopener" data-cta="book-review-rakuten">楽天ブックス のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
           <a href="https://booklog.jp/item/1/4594101909" target="_blank" rel="noopener">ブクログ のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
           <a href="https://bookmeter.com/books/23133257" target="_blank" rel="noopener">読書メーター のレビューを読む<span class="sr-only">（新しいタブで開きます）</span></a>
         </div>
@@ -963,6 +963,14 @@
         trigger = null;
       });
     })();
+  </script>
+  <script>
+    // 購入・レビューのリンクがどれだけ押されたかをGA4に送る（2026-12-10）
+    document.querySelectorAll('[data-cta]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'cta_click', { cta_location: el.dataset.cta });
+      });
+    });
   </script>
   <script src="/assets/js/image-zoom.js"></script>
 </body>
