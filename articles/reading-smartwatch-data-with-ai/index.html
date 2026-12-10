@@ -9,6 +9,8 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // 本人の閲覧を集計から外す：?notrack=1 で除外、?notrack=0 で解除（2026-12-10）
+    (function(){try{var m=location.search.match(/[?&]notrack=([01])/);if(m){localStorage.setItem('mm-notrack',m[1]);alert(m[1]==='1'?'このブラウザでのアクセスを、集計から外しました。':'このブラウザでのアクセスを、集計に戻しました。');}if(localStorage.getItem('mm-notrack')==='1')window['ga-disable-G-1WMFC152MS']=true;}catch(e){}})();
     gtag('js', new Date());
     gtag('config', 'G-1WMFC152MS');
   </script>
