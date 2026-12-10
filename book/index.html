@@ -489,36 +489,34 @@
     .ranking-thumb img { width: 100%; transition: transform var(--dur-slow) var(--ease-out); }
     .ranking-thumb:hover img { transform: scale(1.02); }
 
+    /* 2026-12-10：PCの縦書き8列は視線が往復して読みにくかったため、全幅で横書きにした */
     .voices-vertical {
-      display: flex;
-      flex-direction: row-reverse;
-      justify-content: center;
-      align-items: flex-start;
-      gap: clamp(18px, 3vw, 40px);
-      min-height: 420px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 48px;
+      max-width: 880px;
+      margin: 0 auto;
       padding: 12px 0;
     }
 
     .voice {
-      writing-mode: vertical-rl;
-      max-height: 400px;
-      font-size: 14px;
+      margin: 0;
+      padding: 4px 0 4px 18px;
+      font-size: 15px;
       font-weight: 500;
-      line-height: 2.3;
-      letter-spacing: 0.14em;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
       color: var(--night-gray);
-      border-right: 1px solid var(--night-line);
-      padding-right: clamp(10px, 1.6vw, 20px);
+      border-left: 1px solid var(--night-line);
     }
 
-    .voice:nth-child(odd) { margin-top: 28px; }
-
     .voice--featured {
-      font-size: 17px;
+      grid-column: 1 / -1;
+      margin-bottom: 14px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--white);
-      border-right: 2px solid var(--accent);
-      margin-top: 0;
+      border-left: 2px solid var(--accent);
     }
 
     .tcy { text-combine-upright: all; }
@@ -692,6 +690,8 @@
         margin-top: 20px;
       }
       .book-buy-quick .book-buy-btn { padding: 13px 22px; }
+      /* 書影の直後に同じボタンがあるので、説明文の下のボタンは出さない（2026-12-10） */
+      .book-buy > .book-buy-btn { display: none; }
     }
 
     @media (max-width: 600px) {
@@ -702,16 +702,8 @@
       .book-meta { gap: 32px; }
       .mokuji-grid, .ranking-grid { grid-template-columns: 1fr; }
       .ranking-rank-num { font-size: 64px; }
-      .voices-vertical { flex-direction: column; gap: 0; min-height: 0; }
-      .voice {
-        writing-mode: horizontal-tb;
-        max-height: none;
-        border-right: none;
-        border-left: 1px solid var(--night-line);
-        padding: 4px 0 4px 18px;
-        margin: 0 0 22px !important;
-      }
-      .voice--featured { border-left: 2px solid var(--accent); }
+      .voices-vertical { grid-template-columns: 1fr; gap: 22px; }
+      .voice--featured { margin-bottom: 0; }
       .bookstore-card { width: 180px; }
       .bookstore-card img { height: 240px; }
     }
