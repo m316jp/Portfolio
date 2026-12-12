@@ -4139,3 +4139,7 @@ body {
 .contact-form-note { line-height: 1.9; }
 .contact-form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .contact-form-note .ph, .contact-success-desc .ph { display: inline-block; }
+
+/* 16:9の告知画像を切らずに見せる（2026-12-12） */
+.event-image--wide { aspect-ratio: 16 / 9; }
+.news-featured-description .ph { display: inline-block; }
