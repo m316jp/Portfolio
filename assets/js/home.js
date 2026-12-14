@@ -402,6 +402,12 @@ lightbox.addEventListener('close', () => {
   });
 }
 
+// 告知カード：data-end の終了日時を過ぎたら隠す（2026-12-14）
+document.querySelectorAll('.news-featured-event[data-end]').forEach(card => {
+  const end = Date.parse(card.dataset.end);
+  if (!Number.isNaN(end) && Date.now() > end) card.remove();
+});
+
 // お問い合わせフォーム：ページ内で完結するAJAX送信＋計測
 (function initContactForm() {
   const form = document.getElementById('contact-form');
