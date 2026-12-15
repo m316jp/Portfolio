@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>世の中にない仕組みを、自分でつくれるということ</title>
+      <link>https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0900</pubDate>
+      <category>スマートホーム</category>
+      <description>企業は一つの家庭のためだけに製品を作らない。けれど今は、生活者が生成AIと自分で作れる。SwitchBotのCO2センサーが1000ppmを超えても通知は宮崎真理のスマホにしか届かず、アレクサはCO2の数字を読めなかった。1年後、ChatGPTと調べ直して見つけた方法をClaudeと形にし、新しい機器を買わずに、アレクサが家族全員に換気を告げる仕組みを作った。世の中にない仕組みは、すでにある知識を自分の暮らしに引き寄せることで生まれると考える。</description>
+    </item>
     <item>
       <title>いまある図書館も、AIでもっと使えるようになる</title>
       <link>https://miyazakimari.com/articles/ai-and-public-resources/</link>

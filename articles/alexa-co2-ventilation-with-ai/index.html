@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WMFC152MS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // 本人の閲覧を集計から外す：?notrack=1 で除外、?notrack=0 で解除（2026-12-10）
+    (function(){try{var m=location.search.match(/[?&]notrack=([01])/);if(m){localStorage.setItem('mm-notrack',m[1]);alert(m[1]==='1'?'このブラウザでのアクセスを、集計から外しました。':'このブラウザでのアクセスを、集計に戻しました。');}if(localStorage.getItem('mm-notrack')==='1')window['ga-disable-G-1WMFC152MS']=true;}catch(e){}})();
+    gtag('js', new Date());
+    gtag('config', 'G-1WMFC152MS');
+  </script>
+  <title>世の中にない仕組みを生成AIと作る｜CO2濃度をアレクサで知らせる</title>
+  <meta name="description" content="企業は、一つの家庭のためだけに製品を作らない。けれど今は、生活者が生成AIと自分で作れる。『AI×家事』著者・宮崎真理が、SwitchBotのCO2センサーとアレクサを新しい機器なしでつなぎ、換気を家族全員に知らせる仕組みを1年越しに作った経験から考えたことです。">
+  <link rel="canonical" href="https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Markdown版">
+  <link rel="alternate" type="application/rss+xml" href="/articles/feed.xml" title="生成AIと暮らしの話">
+
+  <!-- OGP -->
+  <meta property="og:site_name" content="宮崎真理 ポートフォリオ">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="世の中にない仕組みを生成AIと作る｜CO2濃度をアレクサで知らせる">
+  <meta property="og:description" content="企業は、一つの家庭のためだけに製品を作らない。けれど今は、生活者が生成AIと自分で作れる。『AI×家事』著者・宮崎真理が、SwitchBotのCO2センサーとアレクサを新しい機器なしでつなぎ、換気を家族全員に知らせる仕組みを1年越しに作った経験から考えたことです。">
+  <meta property="og:url" content="https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/">
+  <meta property="og:image" content="https://miyazakimari.com/assets/images/articles/alexa-co2-ventilation-with-ai-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:author" content="宮崎真理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="世の中にない仕組みを生成AIと作る｜CO2濃度をアレクサで知らせる">
+  <meta name="twitter:description" content="企業は、一つの家庭のためだけに製品を作らない。けれど今は、生活者が生成AIと自分で作れる。『AI×家事』著者・宮崎真理が、SwitchBotのCO2センサーとアレクサを新しい機器なしでつなぎ、換気を家族全員に知らせる仕組みを1年越しに作った経験から考えたことです。">
+  <meta name="twitter:image" content="https://miyazakimari.com/assets/images/articles/alexa-co2-ventilation-with-ai-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "世の中にない仕組みを、自分でつくれるということ",
+    "description": "企業は、一つの家庭のためだけに製品を作らない。けれど今は、生活者が生成AIと自分で作れる。『AI×家事』著者・宮崎真理が、SwitchBotのCO2センサーとアレクサを新しい機器なしでつなぎ、換気を家族全員に知らせる仕組みを1年越しに作った経験から考えたことです。",
+    "inLanguage": "ja",
+    "articleSection": "スマートホーム",
+    "wordCount": 2798,
+    "about": [
+      {"@type": "Thing", "name": "生成AI"},
+      {"@type": "Thing", "name": "スマートホーム"},
+      {"@type": "Thing", "name": "CO2センサー"},
+      {"@type": "Thing", "name": "Amazon Alexa"},
+      {"@type": "Thing", "name": "換気"}
+    ],
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "image": "https://miyazakimari.com/assets/images/articles/alexa-co2-ventilation-with-ai-cover.png",
+    "author": {
+      "@id": "https://miyazakimari.com/#person",
+      "@type": "Person",
+      "name": "宮崎真理",
+      "url": "https://miyazakimari.com/",
+      "jobTitle": "著者",
+      "sameAs": [
+        "https://x.com/m316jp2",
+        "https://note.com/m316jp2",
+        "https://withonline.jp/authors/9miIK",
+        "https://shueisha.online/list/persons/698d552bb5762297e9000000"
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://miyazakimari.com/#organization",
+      "name": "宮崎真理 ポートフォリオ",
+      "url": "https://miyazakimari.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://miyazakimari.com/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://miyazakimari.com/"},
+      {"@type": "ListItem", "position": 2, "name": "生成AIと暮らしの話", "item": "https://miyazakimari.com/articles/"},
+      {"@type": "ListItem", "position": 3, "name": "世の中にない仕組みを、自分でつくれるということ"}
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #141413;
+      --ink-soft: #3c3c39;
+      --gray: #5f5f5b;
+      --line: #e4e3dc;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --night: #121211;
+      --accent: #f2c40f;
+      --font-en: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+      --font-jp: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+      --space-4: 4px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-28: 28px;
+      --space-32: 32px;
+      --space-40: 40px;
+      --space-56: 56px;
+      --space-64: 64px;
+      --fs-display: clamp(26px, 4.6vw, 38px);
+      --fs-headline: 20px;
+      --fs-title: 17px;
+      --fs-body-lg: 18px;
+      --fs-body: 16px;
+      --fs-body-base: 15px;
+      --fs-body-sm: 14px;
+      --fs-label: 13px;
+      --fs-label-sm: 12px;
+      --fs-caption: 11px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-jp);
+      font-size: var(--fs-body-base);
+      line-height: 1.9;
+      letter-spacing: 0.025em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--accent); }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-24);
+      min-height: 64px;
+      padding: var(--space-12) clamp(20px, 5vw, 64px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 246, 242, 0.96);
+    }
+
+    .site-name {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+
+    main {
+      width: min(720px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 88px) 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 var(--space-12);
+      color: var(--gray);
+      font-family: var(--font-en);
+      font-size: var(--fs-label-sm);
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: var(--fs-display);
+      line-height: 1.55;
+      letter-spacing: 0.04em;
+    }
+
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-8) var(--space-16);
+      margin: var(--space-20) 0 0;
+      color: var(--gray);
+      font-size: var(--fs-label-sm);
+      letter-spacing: 0.06em;
+    }
+
+    .byline .byline-name {
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .byline time { font-family: var(--font-en); letter-spacing: 0.04em; }
+
+    .article-cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: clamp(28px, 5vw, 40px) 0 0;
+      border: 1px solid var(--line);
+    }
+
+    article {
+      margin-top: clamp(40px, 7vw, 64px);
+      font-size: var(--fs-body);
+      line-height: 2;
+    }
+
+    article > p:first-of-type {
+      margin-bottom: var(--space-32);
+      font-size: var(--fs-body-lg);
+      font-weight: 500;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    article h2 {
+      position: relative;
+      margin: var(--space-56) 0 var(--space-20);
+      padding-top: var(--space-32);
+      border-top: 1px solid var(--line);
+      font-size: var(--fs-headline);
+      font-weight: 700;
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+    }
+
+    article h2::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 44px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    article h2:first-of-type {
+      margin-top: var(--space-40);
+    }
+
+    article p { margin: 0 0 22px; }
+
+    article strong {
+      font-weight: 700;
+      background: linear-gradient(transparent 62%, rgba(242, 196, 15, 0.42) 62%);
+    }
+
+    article ul {
+      margin: 0 0 var(--space-24);
+      padding-left: 1.3em;
+    }
+
+    article li { margin-bottom: 8px; }
+    article li::marker { color: var(--accent); }
+
+    article a {
+      text-underline-offset: 3px;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .article-more {
+      margin: var(--space-28) 0;
+      padding: var(--space-16) var(--space-20);
+      background: var(--white);
+      border-left: 3px solid var(--accent);
+      font-size: var(--fs-body-sm);
+      line-height: 1.8;
+    }
+
+    .article-more a { font-weight: 700; }
+
+    article ul {
+      margin: 0 0 var(--space-24);
+      padding-left: 1.4em;
+    }
+
+    article li + li { margin-top: 8px; }
+
+    article a {
+      font-weight: 700;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .author-box {
+      margin-top: clamp(56px, 9vw, 88px);
+      padding: clamp(24px, 5vw, 36px);
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .author-box .eyebrow { margin-bottom: 8px; }
+
+    .author-box h3 {
+      margin: 0 0 var(--space-4);
+      font-size: var(--fs-title);
+      letter-spacing: 0.06em;
+    }
+
+    .author-role {
+      margin: 0 0 var(--space-16);
+      color: var(--gray);
+      font-size: var(--fs-label-sm);
+      letter-spacing: 0.06em;
+    }
+
+    .author-box p { margin: 0 0 16px; font-size: var(--fs-body-sm); line-height: 1.9; }
+
+    .author-links {
+      margin: 0;
+      padding-left: 1.2em;
+      font-size: var(--fs-label);
+    }
+
+    .author-links li + li { margin-top: 6px; }
+
+    .author-links a {
+      font-weight: 700;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .related {
+      margin-top: clamp(48px, 8vw, 72px);
+      padding: clamp(20px, 4vw, 28px) clamp(22px, 5vw, 32px);
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .related .eyebrow { margin-bottom: 12px; }
+
+    .related ul {
+      margin: 0;
+      padding-left: 1.2em;
+      font-size: var(--fs-label);
+    }
+
+    .related li + li { margin-top: 8px; }
+    .related li::marker { color: var(--accent); }
+
+    .related a {
+      font-weight: 700;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .cta-box {
+      margin-top: var(--space-28);
+      padding: clamp(24px, 5vw, 36px);
+      border: 1px solid var(--ink);
+      background: rgba(242, 196, 15, 0.08);
+      text-align: center;
+    }
+
+    .cta-box p {
+      margin: 0 0 var(--space-16);
+      font-size: var(--fs-body-sm);
+      color: var(--ink-soft);
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: var(--space-12) var(--space-28);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border-radius: 999px;
+    }
+
+    .breadcrumb {
+      margin: 0 0 clamp(28px, 6vw, 44px);
+      font-size: var(--fs-label-sm);
+      color: var(--gray);
+      letter-spacing: 0.03em;
+    }
+
+    .breadcrumb ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4) var(--space-8);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .breadcrumb li { display: flex; align-items: center; gap: 4px 8px; }
+    .breadcrumb li + li::before { content: "/"; color: var(--line); }
+    .breadcrumb a { text-decoration: none; color: var(--gray); }
+    .breadcrumb a:hover { color: var(--ink); }
+    .breadcrumb [aria-current="page"] { color: var(--ink-soft); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      padding: var(--space-28) var(--space-20);
+      color: #8f8f88;
+      background: var(--night);
+      text-align: center;
+      font-family: var(--font-en);
+      font-size: var(--fs-caption);
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 600px) {
+      .site-header { align-items: flex-start; }
+      .site-name { font-size: var(--fs-label); }
+    }
+  </style>
+  <link rel="stylesheet" href="../article.css">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="/">宮崎 真理｜AI✕家事</a>
+    <a class="mobile-contact-link" href="/#contact">お問い合わせ</a>
+    <nav class="site-nav" aria-label="サイトナビゲーション"><a class="nav-profile" href="/profile/">プロフィール</a><a href="/articles/" aria-current="page">読みもの</a><a href="/book/">著書</a><a href="/media/">実績</a><a class="site-nav-contact" href="/#contact">お問い合わせ</a></nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/">ホーム</a></li>
+        <li><a href="../">生成AIと暮らしの話</a></li>
+        <li><span aria-current="page">世の中にない仕組みを、自分でつくれるということ</span></li>
+      </ol>
+    </nav>
+    <p class="eyebrow">Essay</p>
+    <h1>世の<wbr>中に<wbr>ない<wbr>仕組みを、<wbr>自分で<wbr>つくれると<wbr>いう<wbr>こと</h1>
+    <div class="byline">
+      <img class="byline-avatar" src="../../assets/images/profile/mari-miyazaki-avatar.webp" alt="宮崎真理" width="44" height="44">
+      <span class="byline-name">宮崎真理</span>
+      <span>公開 <time datetime="2026-12-15">2026年12月15日</time></span>
+    </div>
+
+    <article>
+      <p>二酸化炭素の濃度が上がると、アレクサが「換気しましょう」と家族に告げる。わが家にはこの冬から、そういう仕組みがある。どこかで売っているものではない。SwitchBotのCO2センサーとアレクサの間に、生成AIと相談しながら、私が自分でつくった。</p>
+
+      <p>企業は、一つの家庭のためだけに製品をつくらない。それは当然のことで、だから細かな要望は、長いあいだ我慢するか、手作業で補うしかなかった。いまは違う。世の中にまだない仕組みでも、生活者が自分の手でつくれる。生成AIを家事に使ってきて、私が何よりすごいと感じているのはこの点だ。1年間解けなかった換気の問題を例に、そう考える理由を書いておく。</p>
+
+      <h2>測れるようになっても、<wbr>知らせる<wbr>先が<wbr>なかった</h2>
+
+      <p>CO2センサーを置いたのは、勝間和代さんの『仕事と人生を変える 勝間家電』を読んだのがきっかけだった。家のあちこちに温湿度計とCO2濃度計を置き、二酸化炭素濃度が1000ppmを超えないよう換気する、と書かれていた。</p>
+
+      <p>数字にしてみると、目に見えない空気の変化がよくわかる。夏、窓を開けていた頃は400ppm台で、外気とほとんど変わらない。冬、子ども3人が寝ている閉め切った部屋では、消灯から1時間ほどで1000ppmに達した。リビングとの間のドアを1cm開けると、1000、900、800、700と下がっていく。</p>
+
+      <p>1000ppmは、建築物衛生法でビルの室内環境の基準に使われている数字で、体に害が出る境目ではなく、換気が足りているかを見る目安だ。体調との関係は、私にはわからない。ただ、ドアを少し開けるだけで変えられるなら、変えておきたい。</p>
+
+      <p>「計測できないものは制御できない」。AIエンジニアの安野貴博さんが、2020年のnoteに書いていた言葉だ。経営の分野でも、よく似た言い回しが古くから引かれている。安野さんはオフィスのCO2が800ppmを超えると社内のSlackに通知が届くようにして、換気していたという。</p>
+
+      <p>わが家で足りなかったのは、計測の次だった。センサーは1000ppmを超えると通知をくれる。けれど、それが届くのは私のスマホだけだ。オフィスなら全員がSlackを見ているが、家族は私のスマホを見ていない。数字は測れていても、気づいているのが私ひとりでは、家の空気は変わらなかった。</p>
+
+      <h2>製品の<wbr>仕様の<wbr>外側に、<wbr>わが家の<wbr>要望が<wbr>あった</h2>
+
+      <p>家族全員に届けるなら、部屋で聞こえる声がいい。わが家にはアレクサがある。ところがアレクサは、SwitchBotのセンサーの温度は読めても、CO2の数字は読めなかった。二つの製品のつながり方が、もともとそう設計されている。</p>
+
+      <p>「CO2が増えたら、アレクサが家族に換気を告げる」。センサーもスピーカーも手元にあるのに、その間をつなぐ機能だけが、世の中に用意されていなかった。</p>
+
+      <p>1年ほど前から、AIに何度も相談した。けれど、できそうな方法は見つからなかった。別の機器を買い足せばできるかもしれない方法はあったが、それなりの値段がするうえ、自分に設定できる自信もない。新しいものを買わずにできないかと考えたまま、1年が過ぎた。</p>
+
+      <h2>1年後、<wbr>ChatGPTと<wbr>調べ直して、<wbr>Claudeと<wbr>形に<wbr>した</h2>
+
+      <p>この冬、ChatGPTと一緒にもう一度調べた。すると、同じセンサーでアレクサに話させる方法を書いた<a href="https://qiita.com/nemo-kaz/items/0507e95d1900e4e31830" target="_blank" rel="noopener">Qiitaの記事<span class="sr-only">（新しいタブで開きます）</span></a>が見つかった。Google Apps Scriptが定期的にCO2濃度を読み取り、基準を超えたらアレクサの「仮想トリガーボタン」というスキルに合図を送り、アレクサはそれを受けて話す。機器を買い足さずにすむ方法だった。</p>
+
+      <p>私はChatGPTとのやり取りを、仕様書にまとめた。何がしたいのか、何を確認済みなのか、どこまで進んでいるのか。それをClaudeに渡して、形にしてもらった。一つずつ設定して試し、アレクサが「換気しましょう」と言ったときは、本当にうれしかった。</p>
+
+      <p>アレクサが話す基準は1000ppmにした。話すのは、家族が起きる時間から夜9時ごろまでに限っている。本当は、夜の寝室こそ二酸化炭素がこもりやすい。けれど、眠っている間は誰も窓を開けにいけない。知らせを受けて動ける人がいる時間に絞り、いまは日中だけにしている。</p>
+
+      <h2>世の<wbr>中に<wbr>ない<wbr>ものは、<wbr>待たずに<wbr>つくれる</h2>
+
+      <p>この仕組みは、どの製品の新機能でもない。SwitchBotもアレクサも、何も変わっていない。変わったのは、使う側の私が、製品と製品の間に、わが家のための機能を足せるようになったことだ。</p>
+
+      <p>「家族全員に、声で換気を知らせたい」という要望は、多くの人に共通するものではない。企業がわが家のために対応してくれる日は、おそらく来ない。これまでの生活者は、用意された製品の中から選び、合わなければ自分の暮らしのほうを製品に合わせてきた。いまは、暮らしに合わせて、仕組みのほうをつくることができる。</p>
+
+      <p>振り返ると、この仕組みは私ひとりの力でできたものではない。家の空気を測るという考えは勝間さんの本から、測った数字を通知につなげる発想は安野さんのnoteから、具体的な方法は見知らぬ誰かがQiitaに書き残した記事から得た。世の中に散らばっていた知識を、生成AIの助けを借りて、わが家の事情に合わせて組み合わせた。世の中にない仕組みは、何もないところから生まれるのではなく、すでにある知識を自分の暮らしに引き寄せることで生まれる。</p>
+
+      <p>同じことを、私は家族5人分の図書館の予約や貸出を管理する仕組みでも経験してきた（<a href="../ai-and-public-resources/">いまある図書館も、AIでもっと使えるようになる</a>）。図書館のシステムは何も変わっていないのに、利用する側に力が備わることで、わが家が受け取れる価値は大きく変わった。換気の仕組みも、同じ構図の上にある。</p>
+
+      <h2>解けない<wbr>問題を、<wbr>手放さずに<wbr>置いて<wbr>おく</h2>
+
+      <p>1年前の私には、解けなかった。知識も足りなかったし、今回参考にした記事も、公開されたのは2026年3月で、当時はまだ世の中に存在していなかった。私が急に詳しくなったのではない。1年の間に技術と情報が進み、AIの答えも変わっていた。</p>
+
+      <p>アレクサが話した瞬間、息子と出かけたパズルのイベントで聞いた話を思い出した。難しいパズルのそろえ方を6年考え続け、ある日突然わかったという人がいた。規模はまるで違うけれど、その感覚が少しだけわかった気がした。</p>
+
+      <p>解けない問題は、あきらめるのでも、追いかけ続けるのでもなく、手放さずに置いておく。そうしておいたから、あの記事を見たときに「これだ」と気づけたのだと思う。眠っている間の寝室の空気も、いまはまだ、置いてある問題の一つだ。世の中にない仕組みをつくれるのは、技術がある人ではなく、自分の暮らしの不便を覚えている人なのかもしれない。</p>
+
+      <p class="article-note">各製品の仕様は随時変更されます。本記事は2026年12月時点の情報と筆者の利用経験にもとづいています。</p>
+    </article>
+
+    <p class="article-share"><a href="https://twitter.com/intent/tweet?text=%E4%B8%96%E3%81%AE%E4%B8%AD%E3%81%AB%E3%81%AA%E3%81%84%E4%BB%95%E7%B5%84%E3%81%BF%E3%82%92%E3%80%81%E8%87%AA%E5%88%86%E3%81%A7%E3%81%A4%E3%81%8F%E3%82%8C%E3%82%8B%E3%81%A8%E3%81%84%E3%81%86%E3%81%93%E3%81%A8&amp;url=https%3A%2F%2Fmiyazakimari.com%2Farticles%2Falexa-co2-ventilation-with-ai%2F&amp;via=m316jp2" target="_blank" rel="noopener">Xでシェア<span class="sr-only">（新しいタブで開きます）</span></a></p>
+
+    <div class="related" id="continue-reading">
+      <p class="eyebrow">次に読むなら</p>
+      <ul>
+        <li><a href="../ai-and-public-resources/"><img class="related-thumb" src="/assets/images/articles/ai-and-public-resources-thumb.webp" alt="" width="800" height="420" loading="lazy" decoding="async"><span class="related-body"><span class="related-question">サービスが<wbr>変わらなくても、<wbr>使う<wbr>側の<wbr>力で<wbr>価値は<wbr>変わるか</span><span class="related-title">いまある<wbr>図書館も、<wbr>AIでもっと<wbr>使えるようになる</span></span></a></li>
+        <li><a href="../should-i-pay-for-generative-ai/"><img class="related-thumb" src="/assets/images/articles/should-i-pay-for-generative-ai-thumb.webp" alt="" width="800" height="420" loading="lazy" decoding="async"><span class="related-body"><span class="related-question">自分専用の<wbr>仕組みを<wbr>つくるには、<wbr>何が<wbr>必要か</span><span class="related-title">生成AIは<wbr>課金した<wbr>ほうが<wbr>いい？ 私は<wbr>「まず<wbr>1か月、<wbr>有料版を」と<wbr>答えている</span></span></a></li>
+      </ul>
+      <a class="related-all" href="../">すべての記事を見る →</a>
+    </div>
+
+    <div class="author-box">
+      <p class="eyebrow">著者について</p>
+      <h3>宮崎真理</h3>
+      <p class="author-role">『AI×家事』著者</p>
+      <p>神戸大学大学院で生体計測工学を専攻し、修了後はオムロン株式会社で技術職として勤務。出産を機に10年間の専業主婦生活を経て、2023年より生成AIを家事・子育てに取り入れ、暮らしの中での活用を実践している。</p>
+      <p>WOMAN AI AWARD 2026 ライフ・イノベーター賞受賞。講談社「with class」でコラムを連載するほか、テレビ出演、雑誌・Webでの執筆・監修などを行う。</p>
+      <p>3兄弟の母。家ごとの事情が大きく、これまで技術で十分に向き合われてこなかった家庭の困りごとに、生成AIで取り組んでいる。1000日以上の実践をもとに、わが家に合う道具をAIと作り、使いながら直し続けている。</p>
+      <ul class="author-links">
+        <li><a href="/book/">著書『AI×家事』</a></li>
+        <li><a href="../../profile/">宮崎真理プロフィール</a></li>
+        <li><a href="/media/">メディア出演・執筆実績</a></li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <p>取材・メディア出演・対談・執筆・監修のご相談を承っています。</p>
+      <a class="cta-button" href="/#contact">お問い合わせはこちら →</a>
+    </div>
+  </main>
+
+  <footer>© Miyazaki Mari. All rights reserved.</footer>
+</body>
+</html>
