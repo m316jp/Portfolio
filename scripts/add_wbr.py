@@ -32,13 +32,18 @@ TARGET_CLASSES = [
 
 KEEP_TOGETHER = ["わが家"]
 
+# iPhoneのSafariは keep-all でも開き括弧の直後で折り返すことがある（「時短もいいけれど。「／続かなかった」2026-12-17）。
+# 開き括弧の直後に WORD JOINER（U+2060、見えない）を入れて、次の文字と離れないようにする。
+OPEN_BRACKETS = "「『（〈《【〔"
+WJ = "\u2060"
+
 parser = budoux.load_default_japanese_parser()
 TAG = re.compile(r"<[^>]+>")
 JP = re.compile(r"[぀-ヿ㐀-鿿]")
 
 
 def add_wbr(inner):
-    inner = inner.replace("<wbr>", "")
+    inner = inner.replace("<wbr>", "").replace(WJ, "")
     parts = TAG.split(inner)
     tags = TAG.findall(inner)
     text = "".join(parts)
@@ -61,6 +66,8 @@ def add_wbr(inner):
             if k in cuts and j > 0 and not part[j - 1].isspace() and not ch.isspace():
                 buf.append("<wbr>")
             buf.append(ch)
+            if ch in OPEN_BRACKETS and j + 1 < len(part) and not part[j + 1].isspace():
+                buf.append(WJ)
         out.append("".join(buf))
         offset += len(part)
         if i < len(tags):
