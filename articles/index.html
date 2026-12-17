@@ -200,6 +200,34 @@
       html { scroll-behavior:auto; }
       .article-card, .start-here a { transition:none; }
     }
+  
+    /* 2026-12-18 一覧ページを黄色の帯＋2列の棚に作り直し（旧クラスのCSSはキャッシュ対策で残す） */
+    .band { margin:24px calc(50% - 50vw) 0; padding:72px calc(50vw - 50%) 128px; background:var(--accent); }
+    .band-kicker { margin:0 0 20px; font:700 11px/1.5 var(--en); letter-spacing:.28em; }
+    .band h1 { font-size:clamp(40px,7vw,88px); line-height:1.2; }
+    .band h1 span { display:block; }
+    .band-lead { margin:28px 0 0; font-size:15px; font-weight:500; line-height:2; }
+    .picks-list, .shelf-list { list-style:none; margin:0; padding:0; }
+    .picks-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:-80px; }
+    .pick { display:block; height:100%; background:var(--white); text-decoration:none; box-shadow:0 1px 0 var(--line); }
+    .pick img { display:block; width:100%; height:auto; aspect-ratio:800/420; object-fit:cover; transition:opacity .2s ease; }
+    .pick:hover img { opacity:.88; }
+    .pick-title { margin:0; padding:16px 18px 22px; font-size:16px; font-weight:700; line-height:1.6; letter-spacing:.03em; }
+    .pick:hover .pick-title, .shelf-item:hover .shelf-item-title { text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:3px; text-underline-offset:5px; }
+    .shelves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:64px 64px; margin:88px 0 112px; }
+    .shelf-title { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 4px; padding-bottom:12px; border-bottom:3px solid var(--ink); font-size:20px; font-weight:900; letter-spacing:.04em; }
+    .shelf-count { font:600 14px var(--en); color:var(--muted); }
+    .shelf-item { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:15px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+    .shelf-item-title { margin:0; font-size:15px; font-weight:700; line-height:1.7; letter-spacing:.03em; }
+    .shelf-item-tag { flex:none; font-size:11px; color:var(--muted); }
+    @media (max-width:700px) {
+      .band { padding-top:40px; padding-bottom:96px; }
+      .band-lead { font-size:14px; }
+      .picks-list { grid-template-columns:1fr; gap:16px; margin-top:-64px; }
+      .shelves { grid-template-columns:1fr; gap:48px; margin:56px 0 80px; }
+      .shelf-item-tag { display:none; }
+    }
+  
   </style>
   <link rel="stylesheet" href="/assets/css/site.css?v=20261208">
 </head>
@@ -214,141 +242,71 @@
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol><li><a href="/">ホーム</a></li><li><span aria-current="page">生成AIと暮らしの記事一覧</span></li></ol>
     </nav>
-    <header class="hero">
-      <div>
-        <p class="eyebrow">ESSAYS / MARI MIYAZAKI</p>
-        <h1><span>生成AIと</span><span>暮らしの<wbr>話</span></h1>
-      </div>
-      <div class="hero-note">
-        <p class="lead">家事や<wbr>子育てで<wbr>生成AIを<wbr>使い続けて<wbr>1000日以上。<wbr>暮らしの<wbr>実例から<wbr>書いています。</p>
-        <p class="signature">宮崎真理 · 『AI×家事』著者</p>
-      </div>
+    <header class="band">
+      <p class="band-kicker">ESSAYS / MARI MIYAZAKI</p>
+      <h1><span>生成AIと</span><span>暮らしの<wbr>話</span></h1>
+      <p class="band-lead">家事や子育てで生成AIを使い続けて1000日以上。<br>暮らしの実例から書いています。</p>
     </header>
-    <nav class="start-here" aria-labelledby="start-here-title">
-      <h2 class="section-label" id="start-here-title">読みたい<wbr>テーマから<wbr>選ぶ</h2>
-      <ul>
-        <li><a href="#topic-start"><span class="start-num" aria-hidden="true">01</span><span class="start-q">はじめての<wbr>人へ</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
-        <li><a href="#topic-home"><span class="start-num" aria-hidden="true">02</span><span class="start-q">家事・<wbr>暮らしに<wbr>使う</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
-        <li><a href="#topic-kids"><span class="start-num" aria-hidden="true">03</span><span class="start-q">子育て・家庭学習</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
-        <li><a href="#topic-ai"><span class="start-num" aria-hidden="true">04</span><span class="start-q">AIとの<wbr>付き合い<wbr>方</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
-        <li><a href="#topic-running"><span class="start-num" aria-hidden="true">05</span><span class="start-q">ランニングと<wbr>データ</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
-        <li><a href="#topic-author"><span class="start-num" aria-hidden="true">06</span><span class="start-q">書いている<wbr>人の<wbr>こと</span><span class="start-arrow" aria-hidden="true">↓</span></a></li>
+    <section class="picks" aria-label="まず読んでほしい3本">
+      <ul class="picks-list">
+        <li><a class="pick" href="should-i-pay-for-generative-ai/" data-cta="article-should-i-pay-for-generative-ai"><img src="/assets/images/articles/should-i-pay-for-generative-ai-thumb.webp" alt="" width="800" height="420" decoding="async"><h3 class="pick-title">生成AIは<wbr>課金した<wbr>ほうが<wbr>いい？</h3></a></li>
+        <li><a class="pick" href="alexa-co2-ventilation-with-ai/" data-cta="article-alexa-co2-ventilation-with-ai"><img src="/assets/images/articles/alexa-co2-ventilation-with-ai-thumb.webp" alt="" width="800" height="420" decoding="async"><h3 class="pick-title">世の<wbr>中に<wbr>ない<wbr>仕組みを、<wbr>自分で<wbr>つくれると<wbr>いう<wbr>こと</h3></a></li>
+        <li><a class="pick" href="ai-for-fragmented-time/" data-cta="article-ai-for-fragmented-time"><img src="/assets/images/articles/ai-for-fragmented-time-thumb.webp" alt="" width="800" height="420" decoding="async"><h3 class="pick-title">子育て<wbr>中の<wbr>スキマ時間でも<wbr>生成AIで<wbr>作業が<wbr>進む</h3></a></li>
       </ul>
-    </nav>
-    <div id="articles">
-    <section class="topic" id="topic-start" aria-labelledby="topic-start-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">01</span>
-        <h2 class="topic-title" id="topic-start-title">はじめての<wbr>人へ</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="should-i-pay-for-generative-ai/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">はじめかた</span><time datetime="2026-11-05">2026.11.05</time></span><h3 class="article-title">生成AIは<wbr>課金した<wbr>ほうが<wbr>いい？</h3></div>
-      </a>
-      <a class="article-card" href="what-to-ask-generative-ai/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">はじめかた</span><time datetime="2026-08-28">2026.08.28</time></span><h3 class="article-title">生成AIに<wbr>何を<wbr>聞けばいい？</h3></div>
-      </a>
-      <a class="article-card" href="voice-input-for-ai-at-home/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">音声入力</span><time datetime="2026-09-05">2026.09.05</time></span><h3 class="article-title">家庭の<wbr>生成AI活用に<wbr>音声入力が<wbr>合う<wbr>理由</h3></div>
-      </a>
-      <a class="article-card" href="generative-ai-beyond-time-saving/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">続ける工夫</span><time datetime="2026-09-03">2026.09.03</time></span><h3 class="article-title">時短も<wbr>いいけれど。<wbr>「⁠続かなかった<wbr>こと」を<wbr>AIと<wbr>考える</h3></div>
-      </a>
-      </div>
     </section>
-    <section class="topic" id="topic-home" aria-labelledby="topic-home-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">02</span>
-        <h2 class="topic-title" id="topic-home-title">家事・<wbr>暮らしに<wbr>使う</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="generative-ai-home-systems/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">家事の仕組み</span><time datetime="2026-08-28">2026.08.28</time></span><h3 class="article-title">生成AIで<wbr>家庭の<wbr>不便を<wbr>仕組みに<wbr>する</h3></div>
-      </a>
-      <a class="article-card" href="alexa-co2-ventilation-with-ai/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">スマートホーム</span><time datetime="2026-12-15">2026.12.15</time></span><h3 class="article-title">世の<wbr>中に<wbr>ない<wbr>仕組みを、<wbr>自分で<wbr>つくれると<wbr>いう<wbr>こと</h3></div>
-      </a>
-      <a class="article-card" href="ai-and-public-resources/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">図書館</span><time datetime="2026-12-06">2026.12.06</time></span><h3 class="article-title">いまある<wbr>図書館も、<wbr>AIでもっと<wbr>使えるようになる</h3></div>
-      </a>
-      <a class="article-card" href="ai-agents-for-on-screen-chores/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">AIエージェント</span><time datetime="2026-11-10">2026.11.10</time></span><h3 class="article-title">画面の<wbr>中の<wbr>家事まで、<wbr>AIが<wbr>やってくれるようになってきた</h3></div>
-      </a>
-      <a class="article-card" href="personal-friction-as-ai-condition/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">暮らしの面倒</span><time datetime="2026-09-17">2026.09.17</time></span><h3 class="article-title">生成AIは、<wbr>自分固有の<wbr>「⁠面倒」を<wbr>条件に<wbr>できる</h3></div>
-      </a>
-      </div>
-    </section>
-    <section class="topic" id="topic-kids" aria-labelledby="topic-kids-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">03</span>
-        <h2 class="topic-title" id="topic-kids-title">子育て・家庭学習</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="ai-for-fragmented-time/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">時間の使い方</span><time datetime="2026-12-17">2026.12.17</time></span><h3 class="article-title">子育て<wbr>中の<wbr>スキマ時間でも<wbr>生成AIで<wbr>作業が<wbr>進む</h3></div>
-      </a>
-      <a class="article-card" href="ai-removing-learning-barriers/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">家庭学習とAI</span><time datetime="2026-10-13">2026.10.13</time></span><h3 class="article-title">AIは、<wbr>学習の<wbr>小さな<wbr>障壁を<wbr>取り除くだけでも<wbr>価値が<wbr>ある</h3></div>
-      </a>
-      <a class="article-card" href="using-generative-ai-with-children/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">子どもとAI</span><time datetime="2026-09-10">2026.09.10</time></span><h3 class="article-title">子どもと<wbr>生成AI。<wbr>心配しながら、<wbr>それでも<wbr>楽しみに<wbr>している<wbr>こと</h3></div>
-      </a>
-      </div>
-    </section>
-    <section class="topic" id="topic-ai" aria-labelledby="topic-ai-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">04</span>
-        <h2 class="topic-title" id="topic-ai-title">AIとの<wbr>付き合い<wbr>方</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="what-i-expect-from-ai-at-home/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">これから</span><time datetime="2026-11-25">2026.11.25</time></span><h3 class="article-title">家事と<wbr>子育てで、<wbr>私が<wbr>AIに<wbr>期待する<wbr>こと</h3></div>
-      </a>
-      <a class="article-card" href="ai-conversations-as-external-memory/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">AIとの付き合い方</span><time datetime="2026-09-18">2026.09.18</time></span><h3 class="article-title">生成AIとの<wbr>会話が、<wbr>私の<wbr>外部記憶に<wbr>なり始めた</h3></div>
-      </a>
-      <a class="article-card" href="what-i-expect-from-ai-memory/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">これから</span><time datetime="2026-11-27">2026.11.27</time></span><h3 class="article-title">AIとの<wbr>会話から、<wbr>まだ<wbr>知らない<wbr>自分を<wbr>見つけたい</h3></div>
-      </a>
-      <a class="article-card" href="chatgpt-thread-todo-list/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">AIとの付き合い方</span><time datetime="2026-09-11">2026.09.11</time></span><h3 class="article-title">ChatGPTの<wbr>スレッド一覧を<wbr>ToDoリストに<wbr>したら、<wbr>「⁠管理」より<wbr>「⁠前に<wbr>進む」が<wbr>残った</h3></div>
-      </a>
-      </div>
-    </section>
-    <section class="topic" id="topic-running" aria-labelledby="topic-running-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">05</span>
-        <h2 class="topic-title" id="topic-running-title">ランニングと<wbr>データ</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="garmin-ai-first-half-marathon/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">趣味とAI</span><time datetime="2026-10-19">2026.10.19</time></span><h3 class="article-title">Garminの<wbr>データを<wbr>毎日<wbr>AIで<wbr>分析。<wbr>初ハーフマラソンで<wbr>1時間38分</h3></div>
-      </a>
-      <a class="article-card" href="reading-smartwatch-data-with-ai/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">趣味とAI</span><time datetime="2026-10-01">2026.10.01</time></span><h3 class="article-title">8年分の<wbr>スマートウォッチデータを、<wbr>AIと<wbr>読み始めた</h3></div>
-      </a>
-      <a class="article-card" href="ai-personal-running-system/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">趣味とAI</span><time datetime="2026-09-07">2026.09.07</time></span><h3 class="article-title">知りたいことが、<wbr>毎日<wbr>届く。<wbr>家事から<wbr>趣味へ、<wbr>AIと<wbr>仕組みを<wbr>作る<wbr>楽しみ</h3></div>
-      </a>
-      </div>
-    </section>
-    <section class="topic" id="topic-author" aria-labelledby="topic-author-title">
-      <div class="topic-head">
-        <span class="topic-num" aria-hidden="true">06</span>
-        <h2 class="topic-title" id="topic-author-title">書いている<wbr>人の<wbr>こと</h2>
-      </div>
-      <div class="article-grid">
-      <a class="article-card" href="why-i-became-interested-in-generative-ai/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">きっかけ</span><time datetime="2026-08-28">2026.08.28</time></span><h3 class="article-title">私が<wbr>生成AIに<wbr>惹かれた<wbr>理由</h3></div>
-      </a>
-      <a class="article-card" href="generative-ai-and-career/">
-        <div class="article-info"><span class="article-meta"><span class="article-tag">キャリア</span><time datetime="2026-09-07">2026.09.07</time></span><h3 class="article-title">10年の<wbr>専業主婦経験は、<wbr>生成AIで<wbr>どう<wbr>仕事に<wbr>つながったか</h3></div>
-      </a>
-      </div>
-    </section>
+    <div class="shelves" id="articles">
+      <section class="shelf" id="topic-start" aria-labelledby="topic-start-title">
+        <h2 class="shelf-title" id="topic-start-title">はじめての<wbr>人へ<span class="shelf-count">4</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="should-i-pay-for-generative-ai/"><h3 class="shelf-item-title">生成AIは<wbr>課金した<wbr>ほうが<wbr>いい？</h3><span class="shelf-item-tag">はじめかた</span></a></li>
+          <li><a class="shelf-item" href="what-to-ask-generative-ai/"><h3 class="shelf-item-title">生成AIに<wbr>何を<wbr>聞けばいい？</h3><span class="shelf-item-tag">はじめかた</span></a></li>
+          <li><a class="shelf-item" href="voice-input-for-ai-at-home/"><h3 class="shelf-item-title">家庭の<wbr>生成AI活用に<wbr>音声入力が<wbr>合う<wbr>理由</h3><span class="shelf-item-tag">音声入力</span></a></li>
+          <li><a class="shelf-item" href="generative-ai-beyond-time-saving/"><h3 class="shelf-item-title">時短も<wbr>いいけれど。<wbr>「⁠続かなかった<wbr>こと」を<wbr>AIと<wbr>考える</h3><span class="shelf-item-tag">続ける工夫</span></a></li>
+        </ul>
+      </section>
+      <section class="shelf" id="topic-home" aria-labelledby="topic-home-title">
+        <h2 class="shelf-title" id="topic-home-title">家事・<wbr>暮らしに<wbr>使う<span class="shelf-count">5</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="generative-ai-home-systems/"><h3 class="shelf-item-title">生成AIで<wbr>家庭の<wbr>不便を<wbr>仕組みに<wbr>する</h3><span class="shelf-item-tag">家事の仕組み</span></a></li>
+          <li><a class="shelf-item" href="alexa-co2-ventilation-with-ai/"><h3 class="shelf-item-title">世の<wbr>中に<wbr>ない<wbr>仕組みを、<wbr>自分で<wbr>つくれると<wbr>いう<wbr>こと</h3><span class="shelf-item-tag">スマートホーム</span></a></li>
+          <li><a class="shelf-item" href="ai-and-public-resources/"><h3 class="shelf-item-title">いまある<wbr>図書館も、<wbr>AIでもっと<wbr>使えるようになる</h3><span class="shelf-item-tag">図書館</span></a></li>
+          <li><a class="shelf-item" href="ai-agents-for-on-screen-chores/"><h3 class="shelf-item-title">画面の<wbr>中の<wbr>家事まで、<wbr>AIが<wbr>やってくれるようになってきた</h3><span class="shelf-item-tag">AIエージェント</span></a></li>
+          <li><a class="shelf-item" href="personal-friction-as-ai-condition/"><h3 class="shelf-item-title">生成AIは、<wbr>自分固有の<wbr>「⁠面倒」を<wbr>条件に<wbr>できる</h3><span class="shelf-item-tag">暮らしの面倒</span></a></li>
+        </ul>
+      </section>
+      <section class="shelf" id="topic-kids" aria-labelledby="topic-kids-title">
+        <h2 class="shelf-title" id="topic-kids-title">子育て・家庭学習<span class="shelf-count">3</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="ai-for-fragmented-time/"><h3 class="shelf-item-title">子育て<wbr>中の<wbr>スキマ時間でも<wbr>生成AIで<wbr>作業が<wbr>進む</h3><span class="shelf-item-tag">時間の使い方</span></a></li>
+          <li><a class="shelf-item" href="ai-removing-learning-barriers/"><h3 class="shelf-item-title">AIは、<wbr>学習の<wbr>小さな<wbr>障壁を<wbr>取り除くだけでも<wbr>価値が<wbr>ある</h3><span class="shelf-item-tag">家庭学習とAI</span></a></li>
+          <li><a class="shelf-item" href="using-generative-ai-with-children/"><h3 class="shelf-item-title">子どもと<wbr>生成AI。<wbr>心配しながら、<wbr>それでも<wbr>楽しみに<wbr>している<wbr>こと</h3><span class="shelf-item-tag">子どもとAI</span></a></li>
+        </ul>
+      </section>
+      <section class="shelf" id="topic-ai" aria-labelledby="topic-ai-title">
+        <h2 class="shelf-title" id="topic-ai-title">AIとの<wbr>付き合い<wbr>方<span class="shelf-count">4</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="what-i-expect-from-ai-at-home/"><h3 class="shelf-item-title">家事と<wbr>子育てで、<wbr>私が<wbr>AIに<wbr>期待する<wbr>こと</h3><span class="shelf-item-tag">これから</span></a></li>
+          <li><a class="shelf-item" href="ai-conversations-as-external-memory/"><h3 class="shelf-item-title">生成AIとの<wbr>会話が、<wbr>私の<wbr>外部記憶に<wbr>なり始めた</h3><span class="shelf-item-tag">AIとの付き合い方</span></a></li>
+          <li><a class="shelf-item" href="what-i-expect-from-ai-memory/"><h3 class="shelf-item-title">AIとの<wbr>会話から、<wbr>まだ<wbr>知らない<wbr>自分を<wbr>見つけたい</h3><span class="shelf-item-tag">これから</span></a></li>
+          <li><a class="shelf-item" href="chatgpt-thread-todo-list/"><h3 class="shelf-item-title">ChatGPTの<wbr>スレッド一覧を<wbr>ToDoリストに<wbr>したら、<wbr>「⁠管理」より<wbr>「⁠前に<wbr>進む」が<wbr>残った</h3><span class="shelf-item-tag">AIとの付き合い方</span></a></li>
+        </ul>
+      </section>
+      <section class="shelf" id="topic-running" aria-labelledby="topic-running-title">
+        <h2 class="shelf-title" id="topic-running-title">ランニングと<wbr>データ<span class="shelf-count">3</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="garmin-ai-first-half-marathon/"><h3 class="shelf-item-title">Garminの<wbr>データを<wbr>毎日<wbr>AIで<wbr>分析。<wbr>初ハーフマラソンで<wbr>1時間38分</h3><span class="shelf-item-tag">趣味とAI</span></a></li>
+          <li><a class="shelf-item" href="reading-smartwatch-data-with-ai/"><h3 class="shelf-item-title">8年分の<wbr>スマートウォッチデータを、<wbr>AIと<wbr>読み始めた</h3><span class="shelf-item-tag">趣味とAI</span></a></li>
+          <li><a class="shelf-item" href="ai-personal-running-system/"><h3 class="shelf-item-title">知りたいことが、<wbr>毎日<wbr>届く。<wbr>家事から<wbr>趣味へ、<wbr>AIと<wbr>仕組みを<wbr>作る<wbr>楽しみ</h3><span class="shelf-item-tag">趣味とAI</span></a></li>
+        </ul>
+      </section>
+      <section class="shelf" id="topic-author" aria-labelledby="topic-author-title">
+        <h2 class="shelf-title" id="topic-author-title">書いている<wbr>人の<wbr>こと<span class="shelf-count">2</span></h2>
+        <ul class="shelf-list">
+          <li><a class="shelf-item" href="why-i-became-interested-in-generative-ai/"><h3 class="shelf-item-title">私が<wbr>生成AIに<wbr>惹かれた<wbr>理由</h3><span class="shelf-item-tag">きっかけ</span></a></li>
+          <li><a class="shelf-item" href="generative-ai-and-career/"><h3 class="shelf-item-title">10年の<wbr>専業主婦経験は、<wbr>生成AIで<wbr>どう<wbr>仕事に<wbr>つながったか</h3><span class="shelf-item-tag">キャリア</span></a></li>
+        </ul>
+      </section>
     </div>
-    <div class="archive-end"><p>家事とAIのこと、書いている人のこと。</p><a href="../profile/">宮崎真理のプロフィールへ</a></div>
   </main>
   <footer>
     <nav class="footer-links" aria-label="サイト内リンク">
