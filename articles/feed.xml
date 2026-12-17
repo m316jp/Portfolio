@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>「まとまった時間がなければ何もできない」という前提が崩れ始めた</title>
+      <link>https://miyazakimari.com/articles/ai-for-fragmented-time/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/ai-for-fragmented-time/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0900</pubDate>
+      <category>時間の使い方</category>
+      <description>10分の自由時間が6回あることと、1時間の自由時間があることは同じではない。3人の子どもを育てる宮崎真理は、2026年、Claude CodeのRemote ControlやT3 Codeで外出先から自宅のパソコンのAIに指示を出し、音声入力のために自転車ではなく徒歩を選ぶようになった。MetaのMuseやOpenAIのDotsに図書館の予約管理などを継続的に任せ、自由時間は細切れのままでも、作業まで細切れになる必要はなくなってきた。時短とは少し違う喜びについて。</description>
+    </item>
     <item>
       <title>世の中にない仕組みを、自分でつくれるということ</title>
       <link>https://miyazakimari.com/articles/alexa-co2-ventilation-with-ai/</link>
