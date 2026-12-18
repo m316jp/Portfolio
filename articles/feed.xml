@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>AIによって、生活者の知識が価値を持ち始める</title>
+      <link>https://miyazakimari.com/articles/everyday-knowledge-with-ai/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/everyday-knowledge-with-ai/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0900</pubDate>
+      <category>子育て</category>
+      <description>長男が幼稚園児の頃、国旗クイズのアプリに広告が割り込むのが嫌だった宮崎真理は、今、4歳の三男のために車図鑑のアプリをAIと作った。漢字にはふりがな、読み上げはなし、塗り絵の印刷、メーカーの国と国旗の表示。仕様を決めたのは技術ではなく、息子の興味や遊び方を知る親の知識だった。実装をAIに任せられるようになり、生活者の知識がソフトウェアを作る資源になり始めている。たった一人のためのアプリを作れるようになった変化について。</description>
+    </item>
     <item>
       <title>子育て中のスキマ時間でも生成AIで作業が進む</title>
       <link>https://miyazakimari.com/articles/ai-for-fragmented-time/</link>
