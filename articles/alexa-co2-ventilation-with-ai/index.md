@@ -55,7 +55,7 @@ site: https://miyazakimari.com/
 
 同じことを、私は家族5人分の図書館の予約や貸出を管理する仕組みでも経験してきた（[いまある図書館も、AIでもっと使えるようになる](https://miyazakimari.com/articles/ai-and-public-resources/)）。図書館のシステムは何も変わっていないのに、利用する側に力が備わることで、わが家が受け取れる価値は大きく変わった。換気の仕組みも、同じ構図の上にある。
 
-4歳の三男のために、AIと車図鑑のアプリを作ったときもそうだった。仕様を決めたのは技術の知識ではなく、息子の興味や遊び方を毎日見てきた私の知識だった（[生成AIで、4歳の息子専用の車図鑑を作った](https://miyazakimari.com/articles/everyday-knowledge-with-ai/)）。
+4歳の三男のために、AIと車図鑑のアプリを作ったときもそうだった。仕様を決めたのは技術の知識ではなく、息子の興味や遊び方を毎日見てきた私の知識だった（[子どものアプリをAIでつくるとき、エンジニアより親が知っていること](https://miyazakimari.com/articles/everyday-knowledge-with-ai/)）。
 
 ## 解けない問題を、手放さずに置いておく
 
