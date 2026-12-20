@@ -3722,7 +3722,8 @@ body.lightbox-open {
    Safariは文節改行に対応しておらず「「」だけが行末に残ったり「女子／会」と切れたりしたため（2026-12-10） */
 .event-title .ph,
 .event-host .ph,
-.event-date .ph {
+.event-date .ph,
+.web-media-lead .ph {
   display: inline-block;
 }
 
