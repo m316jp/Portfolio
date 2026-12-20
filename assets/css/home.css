@@ -4143,3 +4143,6 @@ body {
 /* 16:9の告知画像を切らずに見せる（2026-12-12） */
 .event-image--wide { aspect-ratio: 16 / 9; }
 .news-featured-description .ph { display: inline-block; }
+
+/* 文字が端まである告知画像は切らずに全体を見せる */
+.event-image--contain { object-fit: contain; background: #fff; }
