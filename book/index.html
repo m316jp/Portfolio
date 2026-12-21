@@ -790,7 +790,7 @@
       color: var(--night-gray);
     }
     .rv-source-line { display: block; margin-bottom: 10px; }
-    .rv-source a { font-size: 13px; color: var(--night-text); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .rv-source a { margin: 0 12px; font-size: 13px; color: var(--night-text); text-decoration-color: var(--accent); text-underline-offset: 4px; }
     @media (max-width: 900px) {
       .rv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -919,7 +919,7 @@
     <div class="book-block">
       <div class="container">
         <div class="ranking-heading"><span>Readers' Voices</span></div>
-        <!-- 2026-12-21：読書メーターの感想から選び直し、カード型に作り直した（本人が「ださい」と言ったため。旧 .voices-vertical / .voice のCSSは残す） -->
+        <!-- 2026-12-21：読書メーターとAmazonの感想から選び直し、カード型に作り直した（本人が「ださい」と言ったため。旧 .voices-vertical / .voice のCSSは残す） -->
         <figure class="rv-hero">
           <span class="rv-mark" aria-hidden="true">“</span>
           <blockquote class="rv-hero-text">
@@ -927,14 +927,17 @@
           </blockquote>
         </figure>
         <ul class="rv-grid">
-          <li class="rv-card"><blockquote><p>子育てを始めてから、<wbr>なんでこんな疲れるんだろうって<wbr>思っていた原因が<wbr><em>選択の多さだと気づいた。</em></p></blockquote></li>
+          <li class="rv-card"><blockquote><p>なんでこんな疲れるんだろうって<wbr>思っていた原因が<wbr><em>選択の多さだと気づいた。</em></p></blockquote></li>
+          <li class="rv-card"><blockquote><p>「<span class="tcy">AI</span>は便利と聞くけど、<wbr>何をしたらいいかわからない」<wbr>というハードルが、<wbr>この本のおかげで<wbr><em>一気に下がりました。</em></p></blockquote></li>
+          <li class="rv-card"><blockquote><p><span class="tcy">AI</span>は毎日使っていましたが、<wbr>いつも質問するだけでした。<wbr>でも本書を読んで、<wbr><em>使い方の幅がかなり広がりました！</em></p></blockquote></li>
           <li class="rv-card"><blockquote><p><em>即実践！</em><wbr><span class="tcy">AI</span>にポスターを作ってもらって<wbr>学習andおてつだいサポートしてもらってます。</p></blockquote></li>
-          <li class="rv-card"><blockquote><p>実生活で活用できることが多そう、<wbr>というか、<wbr><em>早速いくつかは実行しています。</em></p></blockquote></li>
           <li class="rv-card"><blockquote><p>子供の教科書を<wbr>ラジオにするのは<wbr><em>目からウロコ、<wbr>すごくよさそう</em></p></blockquote></li>
+          <li class="rv-card"><blockquote><p>極めて現実的で<wbr>実用的で効果的な例を<wbr>いくつもあげている<wbr><em>良書。</em></p></blockquote></li>
+          <li class="rv-card"><blockquote><p><span class="tcy">AI</span>が、<wbr>私たちの生活の<wbr><em>『余白』を作ってくれる。</em><wbr>そんな予感に<wbr>ワクワクする一冊です♪</p></blockquote></li>
+          <li class="rv-card"><blockquote><p><em>一人で抱え込まなくていい。</em><wbr>頼れるものは、<wbr>賢く使えばいい。</p></blockquote></li>
           <li class="rv-card"><blockquote><p>意外と参考になるところが多く、<wbr>そして何より<wbr><em>文章が上手い。</em></p></blockquote></li>
-          <li class="rv-card"><blockquote><p>判断の連続の家事を<wbr>サポートしてくれる<wbr><span class="tcy">AI</span>が<wbr><em>私は大好き♪</em></p></blockquote></li>
         </ul>
-        <p class="rv-source"><span class="rv-source-line">読書メーターに寄せられた感想より抜粋</span><a href="https://bookmeter.com/books/23133257" target="_blank" rel="noopener" data-cta="book-review-bookmeter-inline">感想をすべて読む →<span class="sr-only">（新しいタブで開きます）</span></a></p>
+        <p class="rv-source"><span class="rv-source-line">読書メーター・Amazonに寄せられた感想より抜粋</span><a href="https://bookmeter.com/books/23133257" target="_blank" rel="noopener" data-cta="book-review-bookmeter-inline">読書メーターで読む →<span class="sr-only">（新しいタブで開きます）</span></a><a href="https://www.amazon.co.jp/dp/4594101909#customerReviews" target="_blank" rel="noopener" data-cta="book-review-amazon-inline">Amazonで読む →<span class="sr-only">（新しいタブで開きます）</span></a></p>
       </div>
     </div>
 
