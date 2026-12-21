@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>AIがどれだけ賢くなっても、知りようがないこと</title>
+      <link>https://miyazakimari.com/articles/what-ai-cannot-know-about-me/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/what-ai-cannot-know-about-me/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0900</pubDate>
+      <category>AIとの付き合い方</category>
+      <description>生成AIの答えが、正しいのにどこか一般論に聞こえるのは、AIの性能ではなく、AIが知っている「私」の量が足りないからだと宮崎真理は考える。3年前からAIに読んでもらうつもりで書いてきたnoteは400本を超えた。同時に、クレジットカードの利用通知が残るGmailの購入履歴で家電の型番がすぐ分かり、約8年分のスマートウォッチのデータは長くためたからこそ普段の自分との違いを見せてくれる。自動的に集まるデータは何が起きたかを、自分で書いた記録はなぜそうしたかを残す。両方がそろって、AIの答えは自分の事情に近づく。</description>
+    </item>
     <item>
       <title>子どものアプリをAIでつくるとき、エンジニアより親が知っていること</title>
       <link>https://miyazakimari.com/articles/everyday-knowledge-with-ai/</link>
