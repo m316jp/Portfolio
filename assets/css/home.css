@@ -2934,16 +2934,12 @@ body.lightbox-open {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.scene--feature {
-  transform: rotate(-0.9deg);
-}
-
 .scene--sub {
   transform: rotate(1.4deg);
 }
 
 .scene:hover {
-  transform: rotate(0deg) translateY(-6px);
+  transform: translateY(-6px);
 }
 
 /* ============================================================
