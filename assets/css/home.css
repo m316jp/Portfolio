@@ -1001,7 +1001,7 @@ body > nav {
   display: block;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1 / 1; /* 写真の切り出しは全ページ共通の正方形（2026-12-22） */
   border-radius: var(--radius-md);
 }
 
@@ -1009,19 +1009,6 @@ body > nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 75%;
-}
-
-@media (min-width: 1025px) {
-  .profile-photo {
-    aspect-ratio: 9 / 10;
-  }
-
-  .profile-photo img {
-    object-position: 45% 45%;
-    transform: scale(1.33);
-    transform-origin: 45% 45%;
-  }
 }
 
 /* scenes */

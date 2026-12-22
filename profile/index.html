@@ -64,7 +64,7 @@
         "name": "宮崎真理",
         "alternateName": ["みやざき まり", "Mari Miyazaki"],
         "url": "https://miyazakimari.com/",
-        "image": "https://miyazakimari.com/assets/images/profile/mari-miyazaki-portrait.jpg",
+        "image": "https://miyazakimari.com/assets/images/profile/mari-miyazaki-profile.jpg",
         "jobTitle": "著者",
         "birthDate": "1986",
         "birthPlace": {"@type": "Place", "name": "京都府"},
@@ -425,13 +425,7 @@
       .site-header { align-items: flex-start; }
       .site-name { font-size: var(--fs-label); }
       .profile-intro { grid-template-columns: 1fr; }
-      /* 小さな切手サイズだと人物が伝わらないため、横幅いっぱいで上半身を見せる（2026-12-03） */
-      .profile-intro img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        object-position: 50% 60%;
-      }
+      /* 小さな切手サイズだと人物が伝わらないため、横幅いっぱいで見せる（2026-12-03）。切り出しは全ページ共通の正方形（2026-12-22） */
       .facts, .timeline li { grid-template-columns: 1fr; }
       .facts dt { padding-bottom: 0; border-bottom: none; }
       .timeline li { gap: 0; }
@@ -462,7 +456,7 @@
 
     <article>
       <div class="profile-intro">
-        <img src="../assets/images/profile/mari-miyazaki-portrait-closeup.webp" alt="宮崎真理" fetchpriority="high">
+        <img src="../assets/images/profile/mari-miyazaki-profile.webp" alt="宮崎真理" fetchpriority="high">
         <p>宮崎真理（みやざき まり）は、生成AIを家事・子育て・家庭学習に取り入れる実践を発信している『AI×家事』（扶桑社）著者です。元技術職で、東京で男子3兄弟を育てる専業主婦だった2023年から家庭での生成AI活用を続け、その1000日以上の実践をもとに執筆・メディア出演・登壇を行っています。</p>
       </div>
 
