@@ -149,4 +149,4 @@ Museは、ひとことだけの頼みごとの穴を、自分で埋めていた�
 
 - [生成AIで家庭の不便を仕組みにする——家事に正解がなくても役立つ理由](https://miyazakimari.com/articles/generative-ai-home-systems/)
 
-この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの話」](https://miyazakimari.com/articles/) の1本です。

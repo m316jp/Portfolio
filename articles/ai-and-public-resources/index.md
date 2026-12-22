@@ -176,4 +176,4 @@ AIによって、どのような新しいサービスが生まれるのかも興
 
 - [画面の中の家事まで、AIがやってくれるようになってきた](https://miyazakimari.com/articles/ai-agents-for-on-screen-chores/)
 
-この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの話」](https://miyazakimari.com/articles/) の1本です。

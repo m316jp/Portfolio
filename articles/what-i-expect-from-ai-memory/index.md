@@ -91,4 +91,4 @@ AIとの会話では、この順番が変わる。困りごとを解決するた
 
 - [技術に委ねること、技術とともに踏み込むこと。家事と子育てで、私がこれからのAIに期待すること](https://miyazakimari.com/articles/what-i-expect-from-ai-at-home/)
 
-この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの話」](https://miyazakimari.com/articles/) の1本です。

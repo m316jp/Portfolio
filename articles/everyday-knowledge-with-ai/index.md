@@ -81,4 +81,4 @@ Webアプリであれば、URLを子どものタブレットに共有するだ�
 
 - [生成AIは、自分固有の「面倒」を条件にできる](https://miyazakimari.com/articles/personal-friction-as-ai-condition/)
 
-この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの話」](https://miyazakimari.com/articles/) の1本です。

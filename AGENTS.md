@@ -24,7 +24,7 @@
 - [ ] 冒頭で示した答えは、本文の実例が実際に支えている範囲に限定する。「誰が・いつ・どのような条件で」のうち必要な情報を含め、製品の一般機能と本人の体験を混同しない。
 - [ ] 冒頭で問いと答えを明示した後は、本文中で同じ説明を言い直さない。後半の各節には、実例、理由、比較、変化など別の役割を持たせる。
 - [ ] OGP一式（og:site_name / og:type=article / og:locale / og:title / og:description / og:url / og:image / og:image:width,height / article:published_time / article:modified_time / article:author）と、Twitterカード一式（twitter:card / title / description / image）。
-- [ ] `<link rel="alternate" type="application/rss+xml" href="/articles/feed.xml" title="生成AIと暮らしの話">` をheadに入れる。
+- [ ] `<link rel="alternate" type="application/rss+xml" href="/articles/feed.xml" title="暮らしとAIの話">` をheadに入れる。
 - [ ] JSON-LD `Article`：headline / description / inLanguage / articleSection / wordCount / about / datePublished / dateModified / image / **author（@id, @type, name, url, jobTitle, sameAsを4件フルで入れる。名前とurlだけの省略形にしない）** / publisher / mainEntityOfPage。author.sameAsの4件は `https://x.com/m316jp2`, `https://note.com/m316jp2`, `https://withonline.jp/authors/9miIK`, `https://shueisha.online/list/persons/698d552bb5762297e9000000`（**twitter.comではなくx.com**）。sameAsに入れるのは「宮崎真理」の人物プロフィールとして成立しているページのみ（経歴・肩書き等の人物情報が主体）。単なる記事一覧・タグ一覧や、サイト全体のコンテンツが大半を占めるページは外す。
 - [ ] JSON-LD `BreadcrumbList`。
 - [ ] 本文末尾に「Xでシェア」ボタン（`<p class="article-share">`）。
@@ -35,11 +35,11 @@
 - [ ] 新記事本文には、読者が次に持つ疑問に沿った文脈内リンクを1〜2本入れる。リンク数を増やすための不自然な追記はせず、主張を深掘りする既存記事だけを選ぶ。
 - [ ] 新記事の末尾に、理由を先に示す「次に読むなら」を2本置く（`.related-thumb`＋`.related-question`＋`.related-title`。2026-10-21に「この続きを読む」から改名し、サムネイル付きカードにした）。リンク先のサムネイルは `assets/images/articles/<slug>-thumb.webp`（カバー画像から800×420で作る）。新記事を公開したら、そのサムネイルも作る。長い関連記事一覧や、同じリンクを別の導線で重複表示しない。
 - [ ] 新記事から既存記事へつなぐだけでなく、関係が強い既存記事1〜2本から新記事へもリンクを返し、HTML版とMarkdown版をそろえる。更新した既存記事の`dateModified`・表示上の更新日・`sitemap.xml`の`lastmod`も合わせる。
-- [ ] `llms.txt` の「暮らしとAIの記録」に新記事を追加し、本人の一次体験と記事固有の発見が分かる説明を付け、冒頭の「最終更新」日も更新する。
+- [ ] `llms.txt` の「暮らしとAIの話」に新記事を追加し、本人の一次体験と記事固有の発見が分かる説明を付け、冒頭の「最終更新」日も更新する。
 - [ ] 記事のMarkdown版（`index.md`）のフロントマター（`date` / `updated`）と冒頭の「公開・更新」表記を、HTML版の `datePublished` / `dateModified` とそろえる。
 - [ ] `python3 scripts/build_llms_full.py` を実行して `llms-full.txt` を再生成する（記事や `llms.txt` を変更したときは毎回）。
 - [ ] `sitemap.xml` に新しいURLを追加し、既存ページの `lastmod` も実際の更新日に合わせる。
-- [ ] `index.html` の「生成AIと暮らしの話」プレビューは新着順ではなく、読んでほしい記事を厳選して載せている（2026-10-20に、マラソン系ばかり並んでいたため変更。現在は、AIに渡す記録の話「AIがどれだけ賢くなっても、知りようがないこと」（2026-12-21に本人の希望で「生成AIは課金したほうがいい？」から差し替え。記事一覧の「まず読んでほしい3本」とも重なるが、本人がどちらにも置くと決めた）、家事と子育ての例でこれからのAIへの期待を書いた「家事と子育てで、私がAIに期待すること」（2026-11-27に子どもの学習の「小さな障壁」から差し替え。子どもの話をトップに残すため、新記事「AIの記憶」ではなくこちらを選んだ）、図書館の予約と選書をAIエージェントに任せた「いまある図書館も、AIでもっと使えるようになる」（2026-12-06に、同じAIエージェントの話の「画面の中の家事」から差し替え））。新記事を入れるかは内容で判断し、同じテーマが重ならないようにする。新着の告知はRSSと記事一覧が担う。カードはサムネイル付き（2026-10-20に文字だけの一覧から変更）。記事を差し替えるときはカバー画像から800×420のwebpを `assets/images/articles/<slug>-thumb.webp` として作り、リンクに `data-cta="article-<slug>"`（GA4の `cta_click` で計測）を付ける。
+- [ ] `index.html` の「暮らしとAIの話」プレビューは新着順ではなく、読んでほしい記事を厳選して載せている（2026-10-20に、マラソン系ばかり並んでいたため変更。現在は、AIに渡す記録の話「AIがどれだけ賢くなっても、知りようがないこと」（2026-12-21に本人の希望で「生成AIは課金したほうがいい？」から差し替え。記事一覧の「まず読んでほしい3本」とも重なるが、本人がどちらにも置くと決めた）、家事と子育ての例でこれからのAIへの期待を書いた「家事と子育てで、私がAIに期待すること」（2026-11-27に子どもの学習の「小さな障壁」から差し替え。子どもの話をトップに残すため、新記事「AIの記憶」ではなくこちらを選んだ）、図書館の予約と選書をAIエージェントに任せた「いまある図書館も、AIでもっと使えるようになる」（2026-12-06に、同じAIエージェントの話の「画面の中の家事」から差し替え））。新記事を入れるかは内容で判断し、同じテーマが重ならないようにする。新着の告知はRSSと記事一覧が担う。カードはサムネイル付き（2026-10-20に文字だけの一覧から変更）。記事を差し替えるときはカバー画像から800×420のwebpを `assets/images/articles/<slug>-thumb.webp` として作り、リンクに `data-cta="article-<slug>"`（GA4の `cta_click` で計測）を付ける。
 - [ ] 公開後は `python3 scripts/check_site.py` を実行し、リンク切れ・JSON-LD構文エラーが無いことを確認する。
 - [ ] pushしてサイトに反映されたら `python3 scripts/indexnow.py --since YYYY-MM-DD`（その日の日付）を実行し、新規・更新URLをBing等にIndexNowで通知する（ChatGPT検索はBingの索引を使うため）。キーファイルはルートの `d7f030e362a06eb79f8170c52aa44321.txt`。消したり改名したりしない。
 

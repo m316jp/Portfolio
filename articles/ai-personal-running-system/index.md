@@ -93,7 +93,7 @@ AIの評価は一つの見方として受け取り、痛みや強い疲労があ
 
 ---
 
-この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの話」](https://miyazakimari.com/articles/) の1本です。
 
 ほかの記事:
 
