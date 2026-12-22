@@ -2920,12 +2920,11 @@ body.lightbox-open {
   border: 10px solid var(--white);
   border-radius: var(--radius-sm);
   box-shadow: 0 8px 18px -12px rgba(20, 20, 19, 0.24);
-  transform: rotate(-1.6deg);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
 .profile-photo-wrap:hover .profile-photo {
-  transform: rotate(0.4deg) translateY(-6px);
+  transform: translateY(-6px);
 }
 
 .scene {
