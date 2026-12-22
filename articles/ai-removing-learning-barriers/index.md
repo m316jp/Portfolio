@@ -75,4 +75,4 @@ site: https://miyazakimari.com/
 
 - [時短もいいけれど。「続かなかったこと」をAIと考える](https://miyazakimari.com/articles/generative-ai-beyond-time-saving/)
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。

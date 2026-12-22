@@ -35,7 +35,7 @@
 - [ ] 新記事本文には、読者が次に持つ疑問に沿った文脈内リンクを1〜2本入れる。リンク数を増やすための不自然な追記はせず、主張を深掘りする既存記事だけを選ぶ。
 - [ ] 新記事の末尾に、理由を先に示す「次に読むなら」を2本置く（`.related-thumb`＋`.related-question`＋`.related-title`。2026-10-21に「この続きを読む」から改名し、サムネイル付きカードにした）。リンク先のサムネイルは `assets/images/articles/<slug>-thumb.webp`（カバー画像から800×420で作る）。新記事を公開したら、そのサムネイルも作る。長い関連記事一覧や、同じリンクを別の導線で重複表示しない。
 - [ ] 新記事から既存記事へつなぐだけでなく、関係が強い既存記事1〜2本から新記事へもリンクを返し、HTML版とMarkdown版をそろえる。更新した既存記事の`dateModified`・表示上の更新日・`sitemap.xml`の`lastmod`も合わせる。
-- [ ] `llms.txt` の「読みもの」に新記事を追加し、本人の一次体験と記事固有の発見が分かる説明を付け、冒頭の「最終更新」日も更新する。
+- [ ] `llms.txt` の「暮らしとAIの記録」に新記事を追加し、本人の一次体験と記事固有の発見が分かる説明を付け、冒頭の「最終更新」日も更新する。
 - [ ] 記事のMarkdown版（`index.md`）のフロントマター（`date` / `updated`）と冒頭の「公開・更新」表記を、HTML版の `datePublished` / `dateModified` とそろえる。
 - [ ] `python3 scripts/build_llms_full.py` を実行して `llms-full.txt` を再生成する（記事や `llms.txt` を変更したときは毎回）。
 - [ ] `sitemap.xml` に新しいURLを追加し、既存ページの `lastmod` も実際の更新日に合わせる。
@@ -61,7 +61,8 @@
 
 - [ ] リンクは可能な限り配信元（集英社オンライン・ESSE online・with class など）の直リンクを使う。**Yahoo!ニュース等の転載・シンジケーション先のURLは数ヶ月で消えて404になることがある**ので、転載先しか無い場合も配信元の直リンクを優先して探す。既に転載URLしか手元に無いときは、あとで配信元URLが見つかったら差し替えられるようメモを残す。
 - [ ] 掲載・寄稿記事のJSON-LD `NewsArticle` は `media/index.html` の `ItemList` に追加し、件数と順番をそろえる。`publisher.name`は実際の配信元名にする（「〇〇 / Yahoo!ニュース」のような転載併記はリンクを直リンクに変えたら外す）。トップの「Web記事 Pick Up」を差し替えたときは、`index.html` の `#featured-press` の記事名・URL・順番も表示に合わせる。
-- [ ] 受賞・テレビ出演・書籍・連載開始など大きな実績は、`profile/index.html` の「経歴」年表と冒頭の「情報は〇〇時点」、JSON-LDの `dateModified`、`llms.txt` にも反映し、`python3 scripts/build_llms_full.py` を実行する。
+- [ ] `profile/index.html` の「経歴」年表は節目だけにし、出演・掲載は `media/index.html`（実績ページ）だけに載せる（2026-12-22に本人が決定）。節目は、受賞・書籍の出版・連載開始・アンバサダー就任など。テレビ・雑誌・Web記事・対談・登壇の1件ずつは年表に足さない。
+- [ ] 節目を年表に足したときは、冒頭の「情報は〇〇時点」とJSON-LDの `dateModified` も更新する。節目と大きな出演・掲載は `llms.txt` にも反映し、`python3 scripts/build_llms_full.py` を実行する。
 - [ ] 新しい媒体（今までこのサイトに登場していない媒体名）を追加したときは、Web記事セクションの `<p class="web-media-lead">執筆コラムから取材記事まで、これまでにX媒体・50本以上。</p>` の媒体数（X）を `index.html` と `media/index.html` の両方で、媒体名の並び（`.media-outlets`）を `media/index.html` で実際の数に更新する（2026-12-03にトップからは媒体名の並びを外した）。目立たせなくていい実績は、`media/index.html` の「媒体別の記事一覧」内に追加すればよい。
 
 # やって裏目に出たこと（繰り返さない）

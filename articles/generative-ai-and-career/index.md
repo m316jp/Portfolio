@@ -91,7 +91,7 @@ AIを使うだけで、すぐに専門性や仕事が生まれるわけではあ
 
 ---
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
 
 ほかの記事:
 

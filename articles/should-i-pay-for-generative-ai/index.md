@@ -115,4 +115,4 @@ site: https://miyazakimari.com/
 
 - [知りたいことが、毎日届く。家事から趣味へ、AIと仕組みを作る楽しみ](https://miyazakimari.com/articles/ai-personal-running-system/)
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。

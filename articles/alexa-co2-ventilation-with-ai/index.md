@@ -79,4 +79,4 @@ site: https://miyazakimari.com/
 
 - [生成AIは課金したほうがいい？ 私は「まず1か月、有料版を」と答えている](https://miyazakimari.com/articles/should-i-pay-for-generative-ai/)
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。

@@ -109,7 +109,7 @@ AIは選択肢を広げられますが、何を不便と感じ、どの方向へ
 
 ---
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
 
 ほかの記事:
 

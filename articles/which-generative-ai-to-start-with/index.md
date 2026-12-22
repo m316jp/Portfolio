@@ -143,4 +143,4 @@ Microsoft Researchなどの研究者らが知識労働者319人に行った[調�
 
 - [家庭の生成AI活用に音声入力が合う理由](https://miyazakimari.com/articles/voice-input-for-ai-at-home/)
 
-この記事は [宮崎真理の読みもの一覧](https://miyazakimari.com/articles/) の1本です。
+この記事は [宮崎真理「暮らしとAIの記録」](https://miyazakimari.com/articles/) の1本です。
