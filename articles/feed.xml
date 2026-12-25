@@ -7,9 +7,17 @@
     <language>ja</language>
     <copyright>© 2026 Miyazaki Mari</copyright>
     <atom:link href="https://miyazakimari.com/articles/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 +0900</lastBuildDate>
 
 
+    <item>
+      <title>家事も、最先端のテクノロジーを使うに値する</title>
+      <link>https://miyazakimari.com/articles/cutting-edge-tech-for-housework/</link>
+      <guid isPermaLink="true">https://miyazakimari.com/articles/cutting-edge-tech-for-housework/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0900</pubDate>
+      <category>家事・暮らし</category>
+      <description>家事のAI活用は、献立や時短だけではありません。『AI×家事』著者の宮崎真理が、企業の業務向けのAIエージェントや開発支援AIを、5人家族の図書館の予約、家族4人のスマートウォッチのデータ、1年解けなかったリビングの換気に使ってきた実践から、家庭の技術を時短だけで測れない理由を書きました。</description>
+    </item>
     <item>
       <title>生成AIに調べものを頼むとき、検索するために削った言葉を戻してみる</title>
       <link>https://miyazakimari.com/articles/deep-research-for-everyday-shopping/</link>
