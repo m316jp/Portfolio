@@ -4,7 +4,7 @@ description: "家事のAI活用は、献立や時短だけではない。『AI×
 url: https://miyazakimari.com/articles/cutting-edge-tech-for-housework/
 date: 2026-12-26
 updated: 2026-12-26
-section: "家事・暮らしに使う"
+section: "家の仕組みを自分でつくる"
 author: 宮崎真理
 site: https://miyazakimari.com/
 ---
